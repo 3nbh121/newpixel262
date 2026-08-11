@@ -1,0 +1,2391 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NC | وزارة الداخلية</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Changa:wght@500;700;800&family=Tajawal:wght@500;700;900&family=JetBrains+Mono:wght@400;600&display=swap');
+:root{
+  --bg-deep:#0a0d0e;--bg-panel:#12171a;--bg-panel-2:#171e22;--bg-raised:#1c2429;
+  --border:#232c31;--border-soft:#1a2226;
+  --gold:#c9a227;--gold-soft:#e8c76b;--crimson:#8a2a35;--crimson-soft:#c65a63;
+  --text:#eae6db;--text-dim:#8b9499;--text-faint:#5b6469;--radius:6px;
+  
+  --font-main: 'Tajawal', 'Cairo', sans-serif;
+  --font-heading: 'Changa', 'Cairo', sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;}
+body{background:var(--bg-deep);color:var(--text);font-family:var(--font-main);min-height:100vh;overflow-x:hidden;position:relative;}
+body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(201,162,39,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(201,162,39,.035) 1px,transparent 1px);background-size:42px 42px;pointer-events:none;z-index:0;}
+.mono{font-family:'JetBrains Mono',monospace;}
+::selection{background:var(--gold);color:#0a0d0e;}
+::-webkit-scrollbar{width:8px;height:8px;}
+::-webkit-scrollbar-track{background:var(--bg-panel);}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;}
+
+h1, h2, h3, h4, h5, h6, .login-title, .panel-head h2, .topbar-titles h1 {
+  font-family: var(--font-heading) !important;
+}
+
+/* LOGIN */
+#login-screen{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;}
+.login-vignette{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(201,162,39,.06),transparent 60%);pointer-events:none;z-index:0;}
+.login-card{position:relative;z-index:2;width:100%;max-width:400px;background:linear-gradient(180deg,var(--bg-panel-2),var(--bg-panel));border:1px solid var(--border);border-radius:10px;padding:40px 32px 32px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);animation:cardIn .7s cubic-bezier(.16,1,.3,1);}
+@keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.98);}to{opacity:1;transform:none;}}
+.emblem-wrap{width:104px;height:104px;margin:0 auto 20px;position:relative;display:flex;align-items:center;justify-content:center;}
+.emblem-ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--border);}
+.emblem-ring.spin{border-top-color:var(--gold);border-right-color:var(--gold);border-bottom-color:transparent;border-left-color:transparent;animation:spin 3.2s linear infinite;}
+.emblem-ring.spin-rev{inset:10px;border-top-color:transparent;border-left-color:var(--crimson-soft);animation:spinRev 4.4s linear infinite;opacity:.7;}
+@keyframes spin{to{transform:rotate(360deg);}}
+@keyframes spinRev{to{transform:rotate(-360deg);}}
+.emblem-core{width:60px;height:60px;background:var(--bg-panel);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.emblem-core span{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:20px;letter-spacing:1px;background:linear-gradient(180deg,var(--gold-soft),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.login-eyebrow{text-align:center;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:10px;}
+.login-title{text-align:center;font-size:22px;font-weight:900;margin-bottom:6px;}
+.login-sub{text-align:center;font-size:12.5px;color:var(--text-dim);margin-bottom:28px;}
+.field{margin-bottom:16px;}
+.field label{display:block;font-size:12px;color:var(--text-dim);margin-bottom:7px;font-weight:600;}
+.field input,.field select,.field textarea{width:100%;background:var(--bg-deep);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;color:var(--text);font-family:var(--font-main);font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s;}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.12);}
+.field input::placeholder,.field textarea::placeholder{color:var(--text-faint);}
+.field textarea{resize:vertical;min-height:60px;}
+.remember-box{display:flex;align-items:center;gap:8px;margin-bottom:16px;font-size:12.5px;color:var(--text-dim);cursor:pointer;}
+.remember-box input{cursor:pointer;width:auto;}
+.checkbox-group{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--bg-deep);padding:10px;border:1px solid var(--border);border-radius:var(--radius);}
+.checkbox-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-dim);cursor:pointer;}
+.checkbox-item input{width:auto;cursor:pointer;}
+.login-btn{width:100%;margin-top:8px;padding:13px;border:none;border-radius:var(--radius);background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:#1a1400;font-family:var(--font-heading);font-weight:700;font-size:14.5px;cursor:pointer;transition:transform .15s,box-shadow .15s;}
+.login-btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px -6px rgba(201,162,39,.5);}
+.login-err{display:none;margin-top:14px;padding:10px 12px;background:rgba(138,42,53,.15);border:1px solid rgba(198,90,99,.4);border-radius:var(--radius);color:var(--crimson-soft);font-size:12.5px;text-align:center;}
+.login-foot{text-align:center;margin-top:22px;font-size:10.5px;color:var(--text-faint);font-family:'JetBrains Mono',monospace;letter-spacing:1px;}
+
+/* DASHBOARD */
+#dash{display:none;position:relative;z-index:1;min-height:100vh;flex-direction:column;}
+.ticker{background:var(--bg-panel-2);border-bottom:1px solid var(--border);overflow:hidden;white-space:nowrap;padding:7px 0;}
+.ticker-track{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--gold-soft);letter-spacing:.5px;animation:tick 26s linear infinite;}
+@keyframes tick{from{transform:translateX(100%);}to{transform:translateX(-100%);}}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 26px;border-bottom:1px solid var(--border);background:var(--bg-panel);gap:12px;}
+.topbar-left{display:flex;align-items:center;gap:12px;min-width:0;}
+.hamburger{display:none;width:34px;height:34px;border-radius:var(--radius);background:var(--bg-panel-2);border:1px solid var(--border);color:var(--text);font-size:16px;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;}
+.topbar-emblem{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;background:var(--bg-deep);flex-shrink:0;}
+.topbar-emblem span{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12px;color:var(--gold);}
+.topbar-titles{min-width:0;}
+.topbar-titles h1{font-size:15px;font-weight:700;white-space:nowrap;}
+.topbar-titles p{font-size:10.5px;color:var(--text-dim);font-family:'JetBrains Mono',monospace;letter-spacing:1px;}
+.topbar-right{display:flex;align-items:center;gap:14px;flex-shrink:0;}
+.online-chip{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--text-dim);font-family:'JetBrains Mono',monospace;white-space:nowrap;}
+.online-dot{width:7px;height:7px;border-radius:50%;background:#5fbf6a;box-shadow:0 0 8px #5fbf6a;animation:pulse 1.8s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+.user-chip{display:flex;align-items:center;gap:9px;padding:6px 12px 6px 6px;background:var(--bg-panel-2);border:1px solid var(--border);border-radius:20px;}
+.user-avatar{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--crimson));display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#0a0d0e;flex-shrink:0;}
+.u-name{font-size:12px;font-weight:700;white-space:nowrap;}
+.u-rank{font-size:9.5px;color:var(--gold);font-family:'JetBrains Mono',monospace;}
+.logout-btn{background:none;border:1px solid var(--border);color:var(--text-dim);font-family:var(--font-main);font-size:11.5px;padding:7px 12px;border-radius:var(--radius);cursor:pointer;transition:.2s;white-space:nowrap;}
+.logout-btn:hover{border-color:var(--crimson-soft);color:var(--crimson-soft);}
+.dash-body{display:flex;flex:1;min-height:0;}
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;}
+.sidebar-overlay.show{display:block;}
+.sidebar{width:238px;flex-shrink:0;background:var(--bg-panel);border-left:1px solid var(--border);padding:18px 12px;overflow-y:auto;}
+.side-group-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--text-faint);padding:8px 10px 6px;text-transform:uppercase;}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius);color:var(--text-dim);font-size:13.5px;font-weight:600;cursor:pointer;margin-bottom:3px;transition:background .15s,color .15s;border-right:2px solid transparent;}
+.nav-item:hover{background:var(--bg-raised);color:var(--text);}
+.nav-item.active{background:linear-gradient(90deg,rgba(201,162,39,.14),transparent);color:var(--gold-soft);border-right-color:var(--gold);}
+.nav-icon{width:16px;height:16px;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.nav-icon svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7;}
+.main{flex:1;overflow-y:auto;padding:24px 28px 60px;min-width:0;}
+.panel{display:none;animation:fadeUp .35s ease;}
+.panel.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:12px;}
+.panel-head h2{font-size:19px;font-weight:900;}
+.panel-head p{font-size:12px;color:var(--text-dim);margin-top:3px;}
+.btn-gold{background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:#1a1400;border:none;border-radius:var(--radius);padding:9px 16px;font-family:var(--font-heading);font-weight:700;font-size:12.5px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;}
+.btn-outline{background:none;border:1px solid var(--border);color:var(--text-dim);border-radius:var(--radius);padding:9px 15px;font-size:12.5px;cursor:pointer;font-family:var(--font-main);font-weight:600;}
+.btn-outline.on{border-color:var(--gold);color:var(--gold-soft);background:rgba(201,162,39,.08);}
+.btn-danger{background:rgba(138,42,53,.2);border:1px solid rgba(198,90,99,.4);color:var(--crimson-soft);padding:4px 8px;border-radius:4px;cursor:pointer;font-size:11px;font-family:var(--font-main);}
+.btn-danger:hover{background:var(--crimson);color:#fff;}
+.btn-edit{background:rgba(201,162,39,.15);border:1px solid rgba(201,162,39,.3);color:var(--gold-soft);padding:4px 8px;border-radius:4px;cursor:pointer;font-size:11px;font-family:var(--font-main);margin-left:4px;}
+.btn-edit:hover{background:var(--gold);color:#000;}
+.btn-view{background:rgba(100,160,255,.15);border:1px solid rgba(100,160,255,.3);color:#82b4ff;padding:4px 8px;border-radius:4px;cursor:pointer;font-size:11px;font-family:var(--font-main);margin-left:4px;}
+.btn-view:hover{background:#82b4ff;color:#000;}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+.card{background:var(--bg-panel);border:1px solid var(--border);border-radius:8px;padding:18px;}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+thead th{text-align:right;padding:10px 12px;color:var(--text-faint);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--border);font-family:var(--font-heading);white-space:nowrap;}
+tbody td{padding:10px 12px;border-bottom:1px solid var(--border-soft);color:var(--text);vertical-align:middle;}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover{background:var(--bg-panel-2);}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;}
+.badge.gold{background:rgba(201,162,39,.15);color:var(--gold-soft);border:1px solid rgba(201,162,39,.3);}
+.badge.red{background:rgba(138,42,53,.18);color:var(--crimson-soft);border:1px solid rgba(198,90,99,.35);}
+.badge.green{background:rgba(95,191,106,.13);color:#7ed589;border:1px solid rgba(95,191,106,.3);}
+.badge.blue{background:rgba(100,160,255,.13);color:#82b4ff;border:1px solid rgba(100,160,255,.3);}
+.badge.cert{background:rgba(201,162,39,.08);color:var(--gold-soft);border:1px solid rgba(201,162,39,.25);padding:4px 8px;border-radius:6px;font-size:11px;display:inline-flex;align-items:center;gap:4px;}
+.badge.leave{background:rgba(201,162,39,.2);color:#e8c76b;border:1px solid rgba(201,162,39,.4);padding:2px 6px;border-radius:4px;font-size:10px;margin-top:4px;display:inline-block;}
+.badge.honor{background:linear-gradient(135deg, rgba(201,162,39,.3), rgba(138,42,53,.3));color:#fff;border:1px solid var(--gold);padding:4px 8px;border-radius:6px;font-size:11px;margin-bottom:6px;display:inline-block;}
+
+.empty-row td{text-align:center;padding:30px 12px;color:var(--text-faint);font-size:12.5px;}
+.empty-note{text-align:center;padding:26px 10px;color:var(--text-faint);font-size:12.5px;}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.members-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(230px, 1fr));gap:16px;padding:16px;}
+.stat-card{background:var(--bg-panel);border:1px solid var(--border);border-radius:8px;padding:16px 18px;}
+.stat-card .n{font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700;color:var(--gold-soft);}
+.stat-card .l{font-size:11.5px;color:var(--text-dim);margin-top:4px;}
+
+.announce-card{border:1px solid var(--border);border-radius:8px;padding:18px;margin-bottom:14px;background:var(--bg-panel);position:relative;}
+.announce-card .tag{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:1px;background:rgba(201,162,39,.1);padding:2px 8px;border-radius:4px;border:1px solid rgba(201,162,39,.3);}
+.announce-card h3{font-family:var(--font-heading);font-size:17px;font-weight:700;margin:8px 0 6px;color:var(--gold-soft);}
+.announce-card p{font-family:var(--font-main);font-size:14px;color:var(--text);line-height:1.8;white-space:pre-line;}
+.announce-card .meta{font-size:11px;color:var(--text-faint);margin-top:12px;font-family:'JetBrains Mono',monospace;}
+
+.tutorial-card{border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--bg-panel);margin-bottom:16px;display:flex;flex-direction:column;}
+.tutorial-media{width:100%;height:220px;background:var(--bg-deep);display:flex;align-items:center;justify-content:center;position:relative;}
+.tutorial-media img{width:100%;height:100%;object-fit:cover;}
+.tutorial-media iframe{width:100%;height:100%;border:none;}
+.tutorial-body{padding:16px;}
+.tutorial-body h3{font-size:15px;color:var(--gold-soft);margin-bottom:6px;}
+.tutorial-body p{font-size:12.5px;color:var(--text-dim);line-height:1.6;}
+
+/* modal */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(5,7,8,.85);z-index:100;align-items:flex-start;justify-content:center;padding:40px 16px;overflow-y:auto;}
+.modal-bg.show{display:flex;}
+.modal{width:100%;max-width:520px;background:var(--bg-panel-2);border:1px solid var(--border);border-radius:10px;padding:26px;animation:cardIn .3s ease;position:relative;}
+.modal h3{font-size:16px;margin-bottom:4px;}
+.modal .sub{font-size:11.5px;color:var(--text-dim);margin-bottom:18px;}
+.modal-close{position:absolute;top:14px;left:14px;background:none;border:none;color:var(--text-dim);font-size:20px;cursor:pointer;line-height:1;}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+.member-card-vert{background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;padding:16px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;box-shadow:0 4px 12px rgba(0,0,0,.2);transition:transform .2s,border-color .2s;}
+.member-card-vert:hover{transform:translateY(-2px);border-color:var(--gold);}
+.member-card-vert .member-photo-top{width:100%;height:150px;border-radius:8px;object-fit:cover;border:1px solid var(--border);margin-bottom:12px;}
+.member-card-vert .member-photo-placeholder-top{width:100%;height:150px;border-radius:8px;border:1px dashed var(--border);display:flex;align-items:center;justify-content:center;color:var(--text-faint);font-size:28px;margin-bottom:12px;background:var(--bg-deep);}
+.member-card-vert .m-name{font-size:16px;font-weight:900;margin-bottom:2px;color:var(--text);font-family:var(--font-heading);}
+.member-card-vert .m-role{font-size:12px;color:var(--gold-soft);font-weight:600;margin-bottom:2px;}
+.member-card-vert .m-task{font-size:11.5px;color:#82b4ff;font-weight:700;margin-bottom:6px;background:rgba(100,160,255,.12);padding:2px 8px;border-radius:4px;border:1px solid rgba(100,160,255,.25);}
+.member-card-vert .m-rank-badge{background:rgba(201,162,39,.15);color:var(--gold-soft);border:1px solid rgba(201,162,39,.3);padding:3px 10px;border-radius:12px;font-size:11.5px;font-weight:700;margin-bottom:8px;display:inline-block;}
+
+.cert-section{width:100%;background:var(--bg-deep);border:1px solid var(--border-soft);border-radius:8px;padding:10px;margin-top:6px;margin-bottom:10px;text-align:right;}
+.cert-section-title{font-size:10.5px;font-weight:700;color:var(--gold);margin-bottom:6px;display:flex;align-items:center;gap:4px;}
+.cert-badges-grid{display:flex;flex-wrap:wrap;gap:6px;}
+
+.member-card-vert .card-actions{margin-top:auto;display:flex;gap:6px;width:100%;justify-content:center;padding-top:8px;border-top:1px solid var(--border-soft);}
+
+.wiq-card{background:var(--bg-panel);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:14px;}
+.wiq-header{background:var(--bg-panel-2);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);}
+.wiq-header h4{font-size:13px;font-weight:700;}
+.wiq-header span{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gold);}
+
+.role-doc{font-size:13px;line-height:2.1;color:var(--text-dim);}
+.role-doc h3{color:var(--gold);font-size:16px;margin:18px 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px;}
+.role-doc h3:first-child{margin-top:0;}
+.role-doc h4{color:var(--text);font-size:14px;margin:12px 0 4px;}
+.role-doc p{margin-bottom:10px;color:var(--text-dim);}
+
+.leave-item{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border:1px solid var(--border);border-radius:6px;margin-bottom:8px;background:var(--bg-panel-2);font-size:12.5px;flex-wrap:wrap;gap:6px;}
+.leave-item .who{font-weight:700;color:var(--gold-soft);}
+.leave-item .when{color:var(--text-dim);font-family:'JetBrains Mono',monospace;font-size:11px;}
+
+@media(max-width:860px){
+  .hamburger{display:flex;}
+  .online-chip{display:none;}
+  .u-rank{display:none;}
+  .user-chip{padding:5px 8px 5px 5px;}
+  .logout-btn{padding:7px 10px;font-size:0;}
+  .logout-btn::after{content:"⏻";font-size:14px;}
+  .topbar{padding:12px 14px;}
+  .sidebar{position:fixed;top:0;bottom:0;right:-260px;width:240px;z-index:70;transition:right .25s ease;box-shadow:-14px 0 34px rgba(0,0,0,.55);}
+  .sidebar.open{right:0;}
+  .main{padding:18px 16px 60px;}
+  .field-row{grid-template-columns:1fr;}
+  .grid-2{grid-template-columns:1fr;}
+  .grid-3{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:480px){.grid-3{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+<div class="login-vignette"></div>
+<div class="login-card">
+  <div class="emblem-wrap">
+    <div class="emblem-ring spin"></div><div class="emblem-ring spin-rev"></div>
+    <div class="emblem-core"><span>NC</span></div>
+  </div>
+  <div class="login-eyebrow">وصول آمن &middot; منتسبين الوزارة</div>
+  <div class="login-title">وزارة الداخلية</div>
+  <div class="login-sub">سجّل دخولك للوصول إلى النظام الإداري</div>
+  <div class="field"><label>الاسم العسكري</label><input id="f-name" type="text"></div>
+  <div class="field"><label>الكود العسكري</label><input id="f-code" type="text" class="mono"></div>
+  <div class="field"><label>الرمز الخاص بك</label><input id="f-pass" type="password"></div>
+  <label class="remember-box"><input type="checkbox" id="remember-me"> تذكر بيانات الدخول على هذا الجهاز</label>
+  <button class="login-btn" onclick="tryLogin()">تسجيل الدخول</button>
+  <div class="login-err" id="login-err">الرجاء تعبئة جميع الحقول</div>
+  <div class="login-foot">NC &middot; MOI TERMINAL &middot; v1.8</div>
+</div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dash">
+<div class="ticker"><div class="ticker-track" id="ticker-track"></div></div>
+<div class="topbar">
+  <div class="topbar-left">
+    <button class="hamburger" onclick="toggleSidebar()">☰</button>
+    <div class="topbar-emblem"><span>NC</span></div>
+    <div class="topbar-titles"><h1>وزارة الداخلية</h1><p>MOI TERMINAL</p></div>
+  </div>
+  <div class="topbar-right">
+    <div class="online-chip"><span class="online-dot"></span><span id="session-time">00:00</span></div>
+    <div class="user-chip">
+      <div class="user-avatar" id="u-avatar">?</div>
+      <div><div class="u-name" id="u-name">—</div><div class="u-rank" id="u-rank">—</div></div>
+    </div>
+    <div id="save-status" style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#5b6469;white-space:nowrap;display:none;">
+      <span id="save-status-dot" style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#5b6469;margin-left:4px;vertical-align:middle;"></span>
+      <span id="save-status-text">محفوظ</span>
+    </div>
+    <button class="logout-btn" onclick="logout()">تسجيل الخروج</button>
+  </div>
+</div>
+<div class="dash-body">
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+<div class="sidebar" id="sidebar">
+  <div class="side-group-label">العمليات</div>
+  <div class="nav-item active" data-panel="p-home"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg></span>الرئيسية</div>
+  <div class="nav-item" data-panel="p-honors"><span class="nav-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>العساكر المتميزين</div>
+  <div class="nav-item" data-panel="p-leadership"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>جدول وزارة الداخلية</div>
+  <div class="nav-item" data-panel="p-public-apply"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="15"/></svg></span>التقديمات العامة</div>
+  <div class="nav-item" data-panel="p-promotions"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg></span>نظام الترقيات</div>
+  <div class="nav-item" data-panel="p-tutorials"><span class="nav-icon"><svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></span>الشروحات والوسائط</div>
+  <div class="nav-item" data-panel="p-moi-rules"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></span>قوانين وزارة الداخلية</div>
+  <div class="nav-item" data-panel="p-protocols"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></span>بنود وبروتوكولات</div>
+  <div class="nav-item" data-panel="p-vio-ref"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg></span>لائحة المخالفات</div>
+  <div class="nav-item" data-panel="p-licenses"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="9" cy="12" r="2"/><path d="M14 10h4M14 14h3"/></svg></span>تراخيص الأسلحة</div>
+  <div class="nav-item" data-panel="p-conduct"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 2l7 4v6c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/></svg></span>شهادات حسن السيرة</div>
+  <div class="nav-item" data-panel="p-wiqayat"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20h16M8 14h8"/></svg></span>نظام الوينقات</div>
+  <div class="nav-item" data-panel="p-announce"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 001 1h2l6 4V6l-6 4H4a1 1 0 00-1 1z"/><path d="M16 9a3 3 0 010 6"/></svg></span>الإعلانات</div>
+  <div class="nav-item" data-panel="p-rights"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>الحقوق والواجبات</div>
+  <div class="nav-item" data-panel="p-leaves"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M8 15l2 2 4-4"/></svg></span>نظام الإجازات</div>
+</div>
+
+<div class="main">
+
+<!-- HOME -->
+<div class="panel active" id="p-home">
+  <div class="panel-head"><div><h2>نظرة عامة</h2><p>ملخص سريع لحالة الوزارة اليوم</p></div></div>
+  <div class="grid-3" style="margin-bottom:20px;">
+    <div class="stat-card"><div class="n" id="stat-total">0</div><div class="l">إجمالي المنتسبين</div></div>
+    <div class="stat-card"><div class="n" id="stat-licenses">0</div><div class="l">تراخيص أسلحة</div></div>
+    <div class="stat-card"><div class="n" id="stat-wiq">0</div><div class="l">وينقات ممنوحة</div></div>
+  </div>
+  <div class="card"><div style="color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:1px;margin-bottom:12px;">آخر التنبيهات الإدارية</div><div id="home-alerts"></div></div>
+</div>
+
+<!-- العساكر المتميزين -->
+<div class="panel" id="p-honors">
+  <div class="panel-head">
+    <div><h2>قائمة الشرف والعساكر المتميزين</h2><p>تكريم وتتويج نخبة وزارة الداخلية شهرياً وأسبوعياً</p></div>
+    <button class="btn-gold" onclick="openUpdateHonorModal()">+ تعيين / تجديد متميز</button>
+  </div>
+  <div class="grid-2" id="honors-cards-grid"></div>
+</div>
+
+<!-- التقديمات العامة -->
+<div class="panel" id="p-public-apply">
+  <div class="panel-head">
+    <div><h2>بوابة التقديمات والطلبات العامة</h2><p>استمارات التقديم المتاحة للمواطنين واللاعبين ومتابعة الطلبات</p></div>
+  </div>
+  <div class="grid-3" style="margin-bottom:20px;">
+    <div class="card" style="text-align:center;">
+      <h3 style="color:var(--gold-soft);margin-bottom:8px;">📝 الانضمام للشرطة</h3>
+      <p style="font-size:12px;color:var(--text-dim);margin-bottom:12px;">تقديم طلب توظيف للالتحاق بصفوف وزارة الداخلية.</p>
+      <button class="btn-gold" style="width:100%;justify-content:center;" onclick="openPublicForm('job')">التقديم الآن</button>
+    </div>
+    <div class="card" style="text-align:center;">
+      <h3 style="color:var(--gold-soft);margin-bottom:8px;">🔫 ترخيص سلاح</h3>
+      <p style="font-size:12px;color:var(--text-dim);margin-bottom:12px;">تقديم طلب للحصول على رخصة حمل سلاح شخصي.</p>
+      <button class="btn-gold" style="width:100%;justify-content:center;" onclick="openPublicForm('license')">التقديم الآن</button>
+    </div>
+    <div class="card" style="text-align:center;">
+      <h3 style="color:var(--gold-soft);margin-bottom:8px;">📄 حسن سيرة وسلوك</h3>
+      <p style="font-size:12px;color:var(--text-dim);margin-bottom:12px;">طلب شهادة خلو سوابق رسمية من الوزارة.</p>
+      <button class="btn-gold" style="width:100%;justify-content:center;" onclick="openPublicForm('cert')">التقديم الآن</button>
+    </div>
+  </div>
+  <div class="card" style="padding:0;overflow-x:auto;">
+    <div style="background:var(--bg-panel-2);padding:14px;border-bottom:1px solid var(--border);color:var(--gold);font-weight:700;">📥 طلبات المواطنين الواردة (خاص بالإدارة)</div>
+    <table>
+      <thead>
+        <tr>
+          <th>نوع الطلب</th>
+          <th>اسم المتقدم</th>
+          <th>التاريخ</th>
+          <th>بيانات والتفاصيل</th>
+          <th>الحالة</th>
+          <th>الإجراءات</th>
+        </tr>
+      </thead>
+      <tbody id="public-applications-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- جدول وزارة الداخلية -->
+<div class="panel" id="p-leadership">
+  <div class="panel-head">
+    <div><h2>جدول وزارة الداخلية</h2><p>المنتسبون والمناصب حسب القطاع والتسلسل القيادي</p></div>
+    <button class="btn-gold" onclick="openAddLeaderModal()">+ إضافة منتسب</button>
+  </div>
+  <div class="chips">
+    <button class="btn-outline on" data-sector="high">القيادة العليا</button>
+    <button class="btn-outline" data-sector="los">قطاع لوس</button>
+    <button class="btn-outline" data-sector="honor">قطاع الشرف</button>
+    <button class="btn-outline" data-sector="discipline">وحدة الانضباط</button>
+    <button class="btn-outline" data-sector="court">المحكمة العسكرية</button>
+  </div>
+  <div class="card" style="padding:0;overflow:hidden;">
+    <div class="members-grid" id="leadership-cards"></div>
+  </div>
+</div>
+
+<!-- نظام الترقيات -->
+<div class="panel" id="p-promotions">
+  <div class="panel-head">
+    <div><h2>نظام نقاط الترقيات</h2><p>شروط ومتطلبات النقاط لكل رتبة عسكرية وحساب بنود البروتوكولات</p></div>
+  </div>
+  
+  <div class="card" style="margin-bottom:20px;padding:0;overflow-x:auto;">
+    <div style="background:var(--bg-panel-2);padding:14px;border-bottom:1px solid var(--border);color:var(--gold);font-weight:700;">📊 سلم نقاط الترقيات حسب الرتبة</div>
+    <table>
+      <thead>
+        <tr>
+          <th>الرتبة</th>
+          <th>نقاط الخبرة من</th>
+          <th>إلى</th>
+          <th>إضافة / الشروط</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="color:var(--crimson-soft);font-weight:700;">مستجد 0</td><td class="mono">0</td><td class="mono">35</td><td>-</td></tr>
+        <tr><td style="color:var(--crimson-soft);font-weight:700;">جندي</td><td class="mono">35</td><td class="mono">90</td><td>-</td></tr>
+        <tr><td style="color:var(--crimson-soft);font-weight:700;">جندي أول</td><td class="mono">90</td><td class="mono">150</td><td>-</td></tr>
+        <tr><td style="color:var(--crimson-soft);font-weight:700;">عريف</td><td class="mono">150</td><td class="mono">210</td><td>-</td></tr>
+        <tr><td style="color:var(--crimson-soft);font-weight:700;">رقيب</td><td class="mono">210</td><td class="mono">300</td><td>حسب الكفاءة</td></tr>
+        <tr><td style="color:var(--crimson-soft);font-weight:700;">رقيب أول</td><td class="mono">300</td><td class="mono">450</td><td>حسب الكفاءة + 20 تقرير دسباتش من آخر ترقية</td></tr>
+        <tr><td style="color:var(--crimson-soft);font-weight:700;">رئيس رقباء</td><td class="mono">450</td><td class="mono">600</td><td>حسب الكفاءة + 25 تقرير دسباتش من آخر ترقية</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" style="padding:0;overflow-x:auto;">
+    <div style="background:var(--bg-panel-2);padding:14px;border-bottom:1px solid var(--border);color:var(--gold);font-weight:700;">📜 بنود بروتوكولات رصد النقاط</div>
+    <table>
+      <thead>
+        <tr>
+          <th>عدد النقاط</th>
+          <th>السبب</th>
+          <th>الشرح</th>
+          <th>مسؤول رصد النقاط</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="mono" style="color:var(--gold-soft);font-weight:700;">1</td><td>التواجد كعسكري | تسجيل دخول</td><td>يتم تسجيل نقطة لكل ساعة تواجد</td><td>عضو الشؤون الداخلية</td></tr>
+        <tr><td class="mono" style="color:var(--gold-soft);font-weight:700;">2 - 8</td><td>استلام مركز العمليات</td><td>يتم صرف نقاط تتراوح بين الـ 0.5 إلى 2 نقاط وذلك على حسب المدة واكتظاظ مركز العمليات</td><td>عضو الشؤون الداخلية</td></tr>
+        <tr><td class="mono" style="color:var(--gold-soft);font-weight:700;">1</td><td>تسجيل قضية (مطلوب) في سجل القضايا</td><td>يتم تسجيل 1 نقاط لكل قضية (مطلوب جنائياً)</td><td>عضو الشؤون الداخلية</td></tr>
+        <tr><td class="mono" style="color:var(--gold-soft);font-weight:700;">5</td><td>عمل تدريبات الداخلية</td><td>يتم تسجيل 2 نقطة لكل تدريب يتم عمله من قبل مسؤول القطاع (تدريب مستجدين - سوات - النخبة - طيران عامودي)</td><td>رئيس الشرطة أو قائد الكلية أو نائبه</td></tr>
+        <tr><td class="mono" style="color:var(--gold-soft);font-weight:700;">30</td><td>تسجيل قضية (المطلوب الأول)</td><td>يتم تسجيل 2 نقطة في حال القبض على المطلوب الأول</td><td>رئيس الشرطة أو قائد الكلية أو نائبه</td></tr>
+        <tr><td class="mono" style="color:var(--gold-soft);font-weight:700;">20</td><td>تسجيل قضية (المطلوب الثاني)</td><td>يتم تسجيل 2 نقطة في حال القبض على المطلوب الثاني</td><td>رئيس الشرطة أو قائد الكلية أو نائبه</td></tr>
+        <tr><td class="mono" style="color:var(--gold-soft);font-weight:700;">10</td><td>تسجيل قضية (المطلوب الثالث)</td><td>يتم تسجيل 2 نقطة في حال القبض على المطلوب الثالث</td><td>رئيس الشرطة أو قائد الكلية أو نائبه</td></tr>
+        <tr><td class="mono" style="color:var(--gold-soft);font-weight:700;">50</td><td>عسكري الأسبوع</td><td>للتفاعل + التواجد + حسن البلاغات والبروتوكولات + مكافأة تحت تقييم الإدارة (يتم تسجيل 5 نقطة)</td><td>رئيس الشرطة أو قائد الكلية أو نائبه</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div style="margin-top:15px;padding:12px;background:rgba(138,42,53,.15);border:1px solid rgba(198,90,99,.4);border-radius:6px;color:var(--crimson-soft);font-size:12.5px;text-align:center;font-weight:700;">
+    ملاحظة: لم يتم اعتماد نظام ترقيات بعد...
+  </div>
+</div>
+
+<!-- الشروحات والوسائط -->
+<div class="panel" id="p-tutorials">
+  <div class="panel-head">
+    <div><h2>الشروحات والوسائط الميدانية</h2><p>قائمة الأدلة المرئية والبروتوكولات الشارحة لأفراد الداخلية</p></div>
+    <button class="btn-gold" onclick="openModal('tutorial-modal')">+ إضافة شرح / وسائط</button>
+  </div>
+  <div class="grid-2" id="tutorials-list"></div>
+</div>
+
+<!-- بنود وبروتوكولات -->
+<div class="panel" id="p-protocols">
+  <div class="panel-head">
+    <div><h2>بنود وبروتوكولات</h2><p>قائمة قابلة للتعديل ببنود البروتوكولات الميدانية، مع إمكانية إرفاق صورة أو فيديو توضيحي لكل بند</p></div>
+    <button class="btn-gold" onclick="openAddProtocolModal()">+ إضافة بند</button>
+  </div>
+  <div class="grid-2" id="protocols-list"></div>
+</div>
+
+<!-- قوانين وزارة الداخلية -->
+<div class="panel" id="p-moi-rules">
+  <div class="panel-head"><div><h2>قوانين وزارة الداخلية</h2><p>اللوائح والأنظمة المنظمة لعمل المنتسبين داخل الدولة</p></div></div>
+  <div class="card role-doc">
+    <h3 style="margin-top:0;">اللوائح والقوانين الأساسية التي يجب على أفراد وزارة الداخلية الإلتزام بها:</h3>
+    <p>1・يمنع التسلط على المواطنين والرتب الاقل منك ويجب والاحترام المتبادل.</p>
+    <p>2・يمنع منعا باتا اعطاء المعدات العسكرية للمواطنين لأي سبب (عقوبتها تحال للسلطات العليا).</p>
+    <p>3・ يمنع تشغيل كود2 (السفتي) بدون حالة.</p>
+    <p>4・ يمنع اخذ او استخدام مركبات المواطنين لأي سبب كان وطلب وحدة نقل وفي حالة عدم توفر وحدة نقل يسمح بإظهار الشارة العسكرية لأي مدني لإستعارة مركبته.</p>
+    <p>5・ يمنع عصيان اوامر الرتب العليا لاي امر كان.</p>
+    <p>6・ لايسمح بتفتيش المواطنين والمركبات الا بحالات وهي:<br>
+    - اذا كان من قائمة المطلوبين<br>
+    - اذا كان في منطقة مشبوهة<br>
+    - اذا كان في موقع اطلاق نار<br>
+    - اذا كان في موقع جريمة<br>
+    * ولايسمح للعسكري التفتيش خارج الزنزانات.</p>
+    <p>7・عدم اظهار الأسلحة النارية والتيزر الا لسبب هام ولايكون الا في (الحالات القصوى فقط).</p>
+    <p>8・في حال عدم استجابة المواطن يحق لك استخدام التيزر بعد تنبيهه واعطائه فرصة لتسليم نفسه، ولايحق للعسكري اخذ المواطن للمركز بمخالفة مرورية الا اذا كان الشخص غير متعاون.</p>
+    <p>9・لايحق لك ارسال شخص للسجن من دون دليل على الجريمة (الا بالجرم المشهود).</p>
+    <p>10・يحق للمواطن طلب محامي مهما كانت التهمة (الا في حال تقديم إهانة للعسكري).</p>
+    <p>11・يحق للعسكري تخفيض مدة السجن في حال تعاون المواطن بمدة لاتزيد عن 25%.</p>
+    <p>12・عدم ادخال المواضيع الشخصية في أمور الشرطة.</p>
+    <p>13・ يجب الالتزام بالقواعد المرورية وعدم القيادة بتهور ويجب تخفيف السرعة عند التقاطعات المرورية.</p>
+    <p>14・يجب تفتيش المواطن وسحب الممنوعات وفك الكلبشات قبل ارساله للسجن.</p>
+    <p>15・يجب على العسكري اعلام المتهم تهمته وإملاءه حقوقه( قبل ادخال المتهم سيارة الشرطة) وتكون الحقوق كالتالي: (تم القبض عليك من قبل وزارة الداخلية بتهمة # يحق لك التزام الصمت الى حين الوصول الى المركز).</p>
+    <p>16・ يجب دائما الذهاب الى البلاغات وعدم التأخر فيها ومباشرتها وقت صدور البلاغ.</p>
+    <p>17・يجب عليك في حالة المطاردة ترك مسافة كافية بينك وبين الهارب وعدم صدمه ابدا مهما كانت الحالة الا اذا عرض حياة المواطنين للخطر يحق لك طلب استعمال القرابلر (المشبك) من العمليات وفي حالة عدم تعريض حياة المواطنين للخطر يحق للعسكري استعمال القرابلر بعد 3 دقائق من المطاردة وسيتم محاسبة العسكري في حال مخالفته وثبتت عليه.</p>
+
+    <p>18・يمنع منعا باتاًّ المباشرة بإستعمال الأسلحة النارية في حالات المطاردة سواء على الكفرات أو غيرها وتقتصر على حالات الدفاع عن النفس فقط.</p>
+    <p>19・يمنع منعا باتا مباشرة اطلاق النار على المواطنين العزل ويجب تقدير حياة المواطن ويسمح بإطلاق النار فقط اذا قام المواطن بإشهار السلاح بشكل صريح وواضح (التأشير بالسلاح).</p>
+    <p>20・الهروب الآمن يعطى على الرهينة كحد أقصى 5 دقائق وكحد أدنى 3 دقائق حسب الحالة الصحية للرهينة ومعاملة المجرمين له.</p>
+    <p>21・يحق للعسكري سحب ترخيص السلاح في حالات تبادل اطلاق النار في الشوارع فقط وفي حالة عدم وجود ترخيص يتم سحب السلاح الناري يستثنى هذا البند من جميع حالات السرقة بالكامل حتى إن تحولت الى هروب آمن.</p>
+    <p>22・يتم تعيين مسؤول حالة لكل حالات السرقة أو الخطف والتفاوض من قبل مركز العمليات ويمنع الاصطفاف أمام السرقة أو الحالة ويقوم مسؤول الحالة بنشر العساكر بعيدا عن موقع التفاوض خلف مركبات الشرطة ومن ثم يقوم بتعيين متفاوض لمباشرة التواصل مع المتفاوض عن طريق الميكروفون وتحديد موجة للتفاوض.</p>
+
+    <p>23・يجب تحديد نوع السلاح المستخدم لكل حالة (يمنع استخدام سلاح غير مطابق لأسلحة المجرمين تقديرا للموقف وحياة الآخرين) وفي حالات السرقة والتفاوض يقوم مسؤول الحالة بتشغيل الدرون وكشف موقع السرقة لتحديد نوع السلاح الذي يحمله المجرمين ومطابقته مع أسلحة الشرطة.</p>
+    <p>24・يمنع منعاً باتا التحدث مع المواطنين بأسلوب غير لبق أو اهانتهم حتى في حالة عدم التعاون ويمنع التسلط واستغلال السلطة العسكرية على المواطنين والقاء التهم على المواطنين بغير وجه حق أو بدون دليل ثابت ويجب على العسكري فرض إحترامه بأسلوب لائق وراقي ومراعاة الظروف العامة للمواطن وسيتم التعامل مع المخالف بدون أي تهاون أو تبرير.</p>
+    <p>25・يمنع منعا باتا كلبشة أي مجرم بدون أن يرفع يديه ويجب تنبيه المواطن بشكل متكرر أن يرفع يديه قبل كلبشته.</p>
+    <div style="margin-top:20px;padding:12px;background:rgba(138,42,53,.15);border:1px solid var(--crimson);border-radius:6px;color:var(--crimson-soft);font-size:12px;text-align:center;font-weight:700;">
+      ⚠️ ملاحظة: مخالفتك لقوانين وزارة الداخلية قد يعرضك للمحكمة العسكرية.
+    </div>
+  </div>
+</div>
+
+<!-- لائحة المخالفات -->
+<div class="panel" id="p-vio-ref">
+  <div class="panel-head">
+    <div><h2>لائحة المخالفات</h2><p>المرجع الرسمي للمخالفات والعقوبات داخل الدولة مع صلاحيات التعديل والإضافة والحذف</p></div>
+    <button class="btn-gold" onclick="openAddVioModal()">+ إضافة مخالفة جديدة</button>
+  </div>
+  <div class="chips">
+    <button class="btn-outline on" data-vref="officer">مخالفات الشرطة</button>
+    <button class="btn-outline" data-vref="weapons">مخالفات الأسلحة (مواطنين)</button>
+    <button class="btn-outline" data-vref="criminal">جرائم السرقات والجرائم الكبرى</button>
+    <button class="btn-outline" data-vref="traffic">مخالفات مرورية (مواطنين)</button>
+    <button class="btn-outline" data-vref="general">مخالفات عامة (مواطنين)</button>
+  </div>
+  <div id="vref-content"></div>
+</div>
+
+<!-- تراخيص الأسلحة -->
+<div class="panel" id="p-licenses">
+  <div class="panel-head">
+    <div><h2>تراخيص الأسلحة</h2><p>سجل الرخص الصادرة للمواطنين ومسؤولي الإصدار</p></div>
+    <button class="btn-gold" onclick="openModal('license-modal')">+ إصدار ترخيص</button>
+  </div>
+  <div class="card" style="padding:0;overflow-x:auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>اسم المواطن</th>
+          <th>رقم الرخصة</th>
+          <th>نوع السلاح</th>
+          <th>تاريخ الإصدار</th>
+          <th>العسكري مُصدر الترخيص</th>
+          <th>الحالة</th>
+          <th>إجراءات</th>
+        </tr>
+      </thead>
+      <tbody id="licenses-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- شهادات حسن السيرة -->
+<div class="panel" id="p-conduct">
+  <div class="panel-head">
+    <div><h2>شهادات حسن السيرة والسلوك</h2><p>سجل الطلبات والشهادات الصادرة</p></div>
+    <button class="btn-gold" onclick="openModal('cert-modal')">+ إصدار شهادة</button>
+  </div>
+  <div class="card" style="padding:0;overflow-x:auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>الاسم</th>
+          <th>رقم الشهادة</th>
+          <th>الجهة الطالبة</th>
+          <th>تاريخ الإصدار</th>
+          <th>الحالة</th>
+          <th>عرض الشهادة</th>
+          <th>إجراءات</th>
+        </tr>
+      </thead>
+      <tbody id="conduct-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- وينقات -->
+<div class="panel" id="p-wiqayat">
+  <div class="panel-head">
+    <div><h2>نظام الوينقات</h2><p>قائمة المنتسبين الحاصلين على الشهادات والمؤهلات العسكرية</p></div>
+  </div>
+  <div class="grid-2">
+    <div class="wiq-card"><div class="wiq-header"><h4>شهادة هيلي 🚁</h4><span>HELI</span></div><div id="wiq-heli-list" style="padding:4px 0;"></div></div>
+    <div class="wiq-card"><div class="wiq-header"><h4>شهادة تحقيق 🔍</h4><span>INVEST</span></div><div id="wiq-invest-list" style="padding:4px 0;"></div></div>
+    <div class="wiq-card"><div class="wiq-header"><h4>شهادة موتر سايكل 🏍️</h4><span>MOTO</span></div><div id="wiq-moto-list" style="padding:4px 0;"></div></div>
+    <div class="wiq-card"><div class="wiq-header"><h4>شهادة سبيد يونت 🏎️</h4><span>SPEED</span></div><div id="wiq-speed-list" style="padding:4px 0;"></div></div>
+  </div>
+</div>
+
+<!-- إعلانات -->
+<div class="panel" id="p-announce">
+  <div class="panel-head">
+    <div><h2>إعلانات الوزارة</h2><p>البلاغات والتعميمات الرسمية لجميع المنتسبين</p></div>
+    <button class="btn-gold" onclick="openModal('announce-modal')">+ إعلان جديد</button>
+  </div>
+  <div id="announce-list"></div>
+</div>
+
+<!-- حقوق -->
+<div class="panel" id="p-rights">
+  <div class="panel-head"><div><h2>حقوق المواطنين والشرطة</h2><p>النصوص الرسمية الكاملة للمواد القانونية المنظمة لحقوق المواطنين وحقوق الأجهزة الأمنية</p></div></div>
+  <div class="card role-doc">
+    <h3>حقوق المواطنين</h3>
+    
+    <h4>المادة الأولى:</h4>
+    <p>يجب على الشرطي في حين اعتقال شخص اخباره حقوق (يحقُ لك التزام الصمت، أي شيء ستقوله من الممكن أن يُستخدم ضدك في المحكمة، لك الحق في الحصول على محامٍ في حال وجد أثناء استجوابك) .</p>
+
+    <h4>المادة الثانية:</h4>
+    <p>في حال رغب المواطن في الحصول على مساعدة قانونية، يمكنه استعانة بمحامٍ معتمد ليمثله ويساعده في تحليل الأدلة وتقديم الدفاع في المحكمة. يتيح هذا الخيار للمواطن الاستفادة من الخبرة والمعرفة القانونية للمحامي لضمان تمثيله بشكل أمثل. علاوة على ذلك، يحق للمواطن أن يتعرف على الأدلة المقدمة ضده دون وجود محامٍ، خاصةً إذا لم يُعتبر متهماً بشكل واضح في الجريمة المزعومة. هذا الحق يساعد المواطن على فهم القضية بشكل أفضل ويمكنه من المشاركة بفعالية في عملية الدفاع عن حقوقه.</p>
+
+    <h4>المادة الثالثة:</h4>
+    <p>يجب أن تكون عمليات التحقيق التي يقوم بها رجال الشرطة محدودة من حيث المدة والتي تجب الالتزام بها وفقًا للقوانين واللوائح المعمول بها وهي. حيث يُنص على أنه لا يحق لرجل الشرطة استدعاء المواطن لتحقيق تزيد مدته عن 35 دقيقة دون الحصول على موافقة صريحة من المواطن نفسه.</p>
+
+    <h4>المادة الرابعة:</h4>
+    <p>ينبغي لكل شرطي أن يتعامل مع المواطن بكل احترام وتقدير، مع الالتزام بمعايير الأخلاقيات المهنية واحترام حقوق الإنسان. يجب عليهم أن يكونوا على قدر عالٍ من الاحترافية والتعامل بلطف وتجاوب مع جميع الأفراد دون أي تمييز أو تحيز.</p>
+
+    <h4>المادة الخامسة:</h4>
+    <p>عند الوصول للزنزانات الخاصة بمركز الشرطة, على الشرطي ان يكون ملتزم بأخلاقيات عمله وقوانين الحقوق المدنية و يجب أن يُبلغ المواطن المعتقل بوضوح وشفافية بتهمة الاعتقال وسببها.</p>
+
+    <h4>المادة السادسة:</h4>
+    <p>يحق للمواطن طرد الشرطي من ممتلكاته الخاصة ولكن في بعض الحالات له حق الدخول مثل موقع جنائي او بإستخدام مذكرة تفتيش أو وجود بلاغ جنائي في الموقع.</p>
+
+    <h4>المادة السابعة:</h4>
+    <p>يتعين على الشرطي، خلال عملية الاعتقال أو التوقيف المروري للمواطن، أن يُبلغه بوضوح ودقة بسبب الاعتقال أو التوقيف وحقوقه. كما يجب عليه تحديد هويته بشكل واضح للمواطن المعني.</p>
+
+    <h4>المادة الثامنة:</h4>
+    <p>يتعين على الشرطي أن يحترم حقوق المواطن خلال عملية الاستيقاف المروري، حيث لا يحق له التفتيش إلا في حالة تحويل الاستيقاف المروري إلى جنائي بناءً على أسباب أمنية موضوعية أو وجود أدلة كافية.</p>
+
+    <h4>المادة التاسعة:</h4>
+    <p>لا يحق للشرطي بـ أي شكل من الأشكال الترصد للمواطنين و البحث عن زلاتهم إلا بوجود مذكرة مراقبة.</p>
+
+    <h4>المادة العاشرة:</h4>
+    <p>يحق للمواطن الخروج بكفالة في حال توفرت وفقًا للقوانين واللوائح المعمول بها. وعلى الشرطي أن يلتزم بلائحة المخالفات المعتمدة، وأن يتعامل بشكل عادل ومنصف مع المواطنين دون تحيز أو تمييز.</p>
+
+    <h3>حقوق رجال الشرطة</h3>
+
+    <h4>المادة 1 — الاختصاص الأمني</h4>
+    <p>رجال الشرطة هم الجهة المخولة حصراً بحفظ الأمن العام، التدخل في الحوادث الأمنية، وتنفيذ القانون داخل الدولة، ولا يجوز لأي مدني ممارسة هذه الصلاحيات.</p>
+
+    <h4>المادة 2 — التحقق من الهوية</h4>
+    <p>يجوز לרجل الشرطة طلب الهوية الشخصية أو رخصة القيادة أو أي وثائق رسمية لازمة للتحقق من الوضع القانوني لأي شخص عند الضرورة.</p>
+
+    <h4>المادة 3 — القبض والتوقيف</h4>
+    <p>يجوز القبض على أي مشتبه به أو مطلوب أو مرتكب للجريمة، واتخاذ الإجراءات اللازمة لمنع الهروب أو الإخلال بالأمن.</p>
+
+    <h4>المادة 4 — أنظمة الطوارئ</h4>
+    <p>يحق استخدام صافرات الإنذار والإشارات الضوئية أثناء المهمات الرسمية أو المطاردات أو الاستجابة للحالات الطارئة.</p>
+
+    <h4>المادة 5 — الاستثناءات المرورية</h4>
+    <p>أثناء أداء الواجب الأمني يجوز לרجل الشرطة: تجاوز الإشارة الحمراء، تجاوز السرعة المحددة، السير بعكس الاتجاه عند الضرورة، استخدام كتف الطريق، التجاوز من اليمين، وتجاهل إشارات التوقف — على أن يتم ذلك بما لا يعرض السلامة العامة للخطر دون ضرورة.</p>
+
+    <h4>المادة 6 — استخدام القوة</h4>
+    <p>يجوز استخدام القوة النظامية عند الحاجة لتنفيذ القانون، بشرط أن تكون متناسبة مع مستوى التهديد.</p>
+
+    <h4>المادة 7 — التفتيش</h4>
+    <p>يجوز تفتيش أي شخص عند وجود اشتباه مبرر أو دلائل كافية على تورطه في مخالفة أو جريمة.</p>
+
+    <h4>المادة 8 — حماية النظام العام</h4>
+    <p>يحق اتخاذ الإجراءات القانونية بحق أي شخص يعرقل العمل الأمني أو يسبب إزعاجاً أو إخلالاً بالنظام.</p>
+
+    <h4>المادة 9 — الاشتباه بمواقع الجرائم</h4>
+    <p>يجوز توقيف أي شخص يتواجد قرب موقع جريمة أو حادث أمني إذا توفرت أسباب للاشتباه.</p>
+
+    <h4>المادة 10 — التوقيف بالأدلة</h4>
+    <p>يجوز توقيف أو سجن المتهم عند توفر الأدلة أو القرائن الكافية حتى دون اعتراف مباشر.</p>
+
+    <h4>المادة 11 — المركبات</h4>
+    <p>يجوز حجز وتفتيش المركبات المشبوهة أو المرتبطة بنشاط إجرامي.</p>
+
+    <h4>المادة 12 — التحقيق</h4>
+    <p>يحق إجراء التحقيقات الأولية مع المشتبه بهم وفق الإجراءات المعتمدة.</p>
+
+    <h4>المادة 13 — استخدام السلاح</h4>
+    <p>لا يُستخدم السلاح إلا في الحالات الخطرة أو عند وجود تهديد للحياة أو مقاومة مسلحة أو جريمة عنيفة.</p>
+
+    <h4>المادة 14 — المناطق المحظورة</h4>
+    <p>يجوز القبض على أي شخص يدخل موقعاً أمنياً أو مسرح جريمة أو منطقة محظورة دون تصريح.</p>
+
+    <h4>المادة 15 — المخالفات المالية</h4>
+    <p>يحق تحرير المخالفات المالية وفق القوانين المعمول بها داخل الدولة.</p>
+
+    <h4>المادة 16 — استكمال الإجراءات</h4>
+    <p>بعد انتهاء الإجراءات النظامية يتم تحويل المتهم للجهات المختصة لتحديد العقوبة.</p>
+
+    <p style="margin-top:14px;color:var(--text-dim);font-size:12.5px;"><strong>تنويه:</strong> تُعد هذه اللائحة مرجعاً رسمياً داخل الدولة، ويلتزم بها جميع المواطنين ورجال الأمن.</p>
+  </div>
+</div>
+
+<!-- إجازات -->
+<div class="panel" id="p-leaves">
+  <div class="panel-head"><div><h2>نظام الإجازات</h2></div></div>
+  <div class="grid-2">
+    <div class="card">
+      <div style="color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:1px;margin-bottom:14px;">إضافة إجازة</div>
+      <div class="field">
+        <label>اختيار العسكري</label>
+        <select id="lv-member-select" style="width:100%;background:var(--bg-deep);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;color:var(--text);font-family:var(--font-main);font-size:14px;">
+          <option value="">-- اختر العسكري من القائمة --</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>تاريخ البداية</label><input id="lv-start" type="date"></div>
+        <div class="field"><label>تاريخ النهاية</label><input id="lv-end" type="date"></div>
+      </div>
+      <button class="btn-gold" style="width:100%;justify-content:center;" onclick="addLeave()">حفظ الإجازة</button>
+    </div>
+    <div class="card">
+      <div style="color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:1px;margin-bottom:14px;">الإجازات الحالية</div>
+      <div id="leave-list"></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+</div><!-- /dash-body -->
+</div><!-- /dash -->
+
+<!-- MODALS -->
+
+<!-- HONOR MODAL -->
+<div class="modal-bg" id="honor-modal">
+<div class="modal">
+  <button class="modal-close" onclick="closeModal('honor-modal')">×</button>
+  <h3>تحديث العساكر المتميزين</h3>
+  <div class="sub">تعيين أو تجديد صفة التميز لأحد الأفراد</div>
+  <div class="field">
+    <label>فئة التكريم</label>
+    <select id="hn-category">
+      <option value="officer_month">🎖️ ضابط الشهر</option>
+      <option value="star_soldier">⭐ عسكري متميز</option>
+      <option value="best_dispatch">🎧 أفضل مركز عمليات</option>
+      <option value="soldier_week">🏆 عسكري الأسبوع</option>
+    </select>
+  </div>
+  <div class="field">
+    <label>اختر العسكري من القائمة</label>
+    <select id="hn-member-select"></select>
+  </div>
+  <div class="field"><label>عبارة تقديرية خاصة (اختياري)</label><textarea id="hn-note" rows="2" placeholder="أتركها فارغة للحفظ بدون نص"></textarea></div>
+  <button class="btn-gold" style="width:100%;justify-content:center;" onclick="saveHonorMember()">تثبيت وتجديد التكريم</button>
+</div>
+</div>
+
+<!-- PUBLIC FORM MODAL -->
+<div class="modal-bg" id="public-form-modal">
+<div class="modal">
+  <button class="modal-close" onclick="closeModal('public-form-modal')">×</button>
+  <h3 id="pf-title">تقديم طلب جديد</h3>
+  <div class="sub">إرسال الطلب مباشرة إلى إدارة وزارة الداخلية</div>
+  <input type="hidden" id="pf-type" value="">
+  <div id="pf-dynamic-fields"></div>
+  <button class="btn-gold" style="width:100%;justify-content:center;" onclick="submitPublicApp()">إرسال الطلب</button>
+</div>
+</div>
+
+<!-- ADD / EDIT MEMBER -->
+<div class="modal-bg" id="leader-modal">
+<div class="modal">
+  <button class="modal-close" onclick="closeModal('leader-modal')">×</button>
+  <h3 id="leader-modal-title">إضافة منتسب</h3>
+  <div class="sub">بيانات المنتسب الجديد في جدول الوزارة</div>
+  <input type="hidden" id="ld-edit-code" value="">
+  
+  <!-- خيار رفع ملف صورة + رابط الصورة -->
+  <div class="field">
+    <label>رفع صورة من الجهاز 📁</label>
+    <input id="ld-file" type="file" accept="image/*">
+  </div>
+  <div class="field">
+    <label>أو رابط صورة المنتسب (URL) 🔗</label>
+    <input id="ld-photo" type="url" placeholder="https://...">
+  </div>
+
+  <div class="field"><label>الاسم العسكري</label><input id="ld-name" type="text"></div>
+  <div class="field-row">
+    <div class="field"><label>الكود العسكري</label><input id="ld-code" type="text" class="mono"></div>
+    <div class="field"><label>الرتبة</label>
+      <select id="ld-rank">
+        <option>مستجد</option><option>جندي</option><option>جندي أول</option>
+        <option>عريف</option><option>رقيب</option><option>رقيب أول</option><option>رئيس رقباء</option>
+        <option>ملازم</option><option>ملازم أول</option><option>نقيب</option><option>رائد</option>
+        <option>مقدم</option><option>عقيد</option><option>عميد</option><option>لواء</option>
+        <option>فريق</option><option>فريق أول</option>
+      </select>
+    </div>
+  </div>
+  <div class="field"><label>المنصب</label>
+    <select id="ld-role">
+      <option>وزير الداخلية</option><option>نائب وزير الداخلية</option><option>القيادة العسكرية</option>
+      <option>آمر المحكمة العسكرية</option><option>نائب آمر المحكمة العسكرية</option><option>قائد الشرطة</option>
+      <option>مسؤول وحدة الانضباط</option><option>نائب مسؤول وحدة الانضباط</option><option>عضو وحدة الانضباط</option>
+      <option>مدير قسم لوس سانتوس</option><option>نائب مدير قسم لوس سانتوس</option>
+      <option>مدير قسم الشرف</option><option>نائب مدير قسم الشرف</option>
+      <option>مسؤول الكلية العسكرية</option><option>مدير مكتب التحقيقات</option>
+      <option>مسؤول كلية الطيران</option><option>مسؤول شؤون الضباط - لوس</option>
+      <option>مسؤول شؤون الضباط - الشرف</option><option>الشؤون الإدارية - لوس</option>
+      <option>الشؤون الإدارية - الشرف</option><option>ضابط القطاع</option>
+      <option>منتسب</option>
+    </select>
+  </div>
+  <div class="field"><label>التكاليف الإضافية (مثل: مسؤول مستجدين - لوس / مسؤول مستجدين - الشرف)</label>
+    <input id="ld-task" type="text" placeholder="مثال: مسؤول مستجدين - لوس">
+  </div>
+  <div class="field"><label>القطاع</label>
+    <select id="ld-sector">
+      <option value="high">القيادة العليا</option>
+      <option value="los">قطاع لوس</option>
+      <option value="honor">قطاع الشرف</option>
+      <option value="discipline">وحدة الانضباط</option>
+      <option value="court">المحكمة العسكرية</option>
+    </select>
+  </div>
+  <div class="field">
+    <label>الشهادات والوينقات الحاصل عليها</label>
+    <div class="checkbox-group">
+      <label class="checkbox-item"><input type="checkbox" value="شهادة هيلي" class="ld-wiq-chk"> 🚁 شهادة هيلي</label>
+      <label class="checkbox-item"><input type="checkbox" value="شهادة سبيد يونت" class="ld-wiq-chk"> 🏎️ شهادة سبيد يونت</label>
+      <label class="checkbox-item"><input type="checkbox" value="شهادة تحقيق" class="ld-wiq-chk"> 🔍 شهادة تحقيق</label>
+      <label class="checkbox-item"><input type="checkbox" value="شهادة موتر سايكل" class="ld-wiq-chk"> 🏍️ شهادة موتر سايكل</label>
+    </div>
+  </div>
+  <button class="btn-gold" style="width:100%;justify-content:center;" onclick="saveLeader()">حفظ البيانات</button>
+</div>
+</div>
+
+<!-- LICENSE MODAL -->
+<div class="modal-bg" id="license-modal">
+<div class="modal">
+  <button class="modal-close" onclick="closeModal('license-modal')">×</button>
+  <h3>إصدار ترخيص سلاح</h3>
+  <div class="sub">إضافة رخصة جديدة لمواطن</div>
+  <div class="field"><label>اسم المواطن</label><input id="li-name" type="text"></div>
+  <div class="field-row">
+    <div class="field"><label>رقم الرخصة</label><input id="li-num" type="text" class="mono"></div>
+    <div class="field"><label>نوع السلاح</label><input id="li-weapon" type="text"></div>
+  </div>
+  <div class="field"><label>اسم العسكري مُصدر الترخيص</label><input id="li-officer" type="text"></div>
+  <button class="btn-gold" style="width:100%;justify-content:center;" onclick="addLicense()">إصدار الرخصة</button>
+</div>
+</div>
+
+<!-- CERT MODAL -->
+<div class="modal-bg" id="cert-modal">
+<div class="modal">
+  <button class="modal-close" onclick="closeModal('cert-modal')">×</button>
+  <h3>إصدار شهادة حسن سيرة</h3>
+  <div class="sub">إضافة شهادة جديدة إلى السجل</div>
+  <div class="field"><label>رابط صورة الشهادة (URL)</label><input id="c-photo" type="url" placeholder="https://..."></div>
+  <div class="field"><label>الاسم</label><input id="c-name" type="text"></div>
+  <div class="field-row">
+    <div class="field"><label>رقم الشهادة</label><input id="c-num" type="text" class="mono"></div>
+    <div class="field"><label>الحالة</label><select id="c-status"><option>صادرة</option><option>قيد المراجعة</option></select></div>
+  </div>
+  <div class="field"><label>الجهة الطالبة</label><input id="c-org" type="text"></div>
+  <button class="btn-gold" style="width:100%;justify-content:center;" onclick="addCert()">إصدار الشهادة</button>
+</div>
+</div>
+
+<!-- CERT VIEW MODAL -->
+<div class="modal-bg" id="cert-view-modal">
+<div class="modal" style="max-width:600px;text-align:center;">
+  <button class="modal-close" onclick="closeModal('cert-view-modal')">×</button>
+  <h3>عرض شهادة حسن السيرة والسلوك</h3>
+  <div class="sub" id="cv-sub">وثيقة رسمية صادرة عن وزارة الداخلية</div>
+  <div style="margin:16px 0;background:var(--bg-deep);padding:10px;border-radius:8px;border:1px solid var(--border);">
+    <img id="cv-img" src="" alt="الشهادة" style="max-width:100%;max-height:400px;border-radius:6px;display:block;margin:0 auto;" onerror="this.style.display='none';document.getElementById('cv-err').style.display='block'">
+    <div id="cv-err" style="display:none;color:var(--crimson-soft);padding:20px;font-size:13px;">تعذر تحميل صورة الشهادة أو الرابط غير صالح</div>
+  </div>
+</div>
+</div>
+
+<!-- TUTORIAL MODAL -->
+<div class="modal-bg" id="tutorial-modal">
+<div class="modal">
+  <button class="modal-close" onclick="closeModal('tutorial-modal')">×</button>
+  <h3>إضافة شرح أو وسائط جديدة</h3>
+  <div class="sub">نشر دليل تعليمي مرئي للمنتسبين</div>
+  <div class="field"><label>عنوان الشرح</label><input id="t-title" type="text"></div>
+  <div class="field"><label>نوع الوسائط</label>
+    <select id="t-type">
+      <option value="image">صورة توضيحية</option>
+      <option value="video">فيديو (رابط يوتيوب أو فيديو مدمج)</option>
+    </select>
+  </div>
+  <div class="field"><label>رابط الصورة أو الفيديو (URL)</label><input id="t-url" type="url" placeholder="https://..."></div>
+  <div class="field"><label>الوصف / التفاصيل</label><textarea id="a-tut-desc" rows="3"></textarea></div>
+  <button class="btn-gold" style="width:100%;justify-content:center;" onclick="addTutorial()">نشر الشرح</button>
+</div>
+</div>
+
+<!-- PROTOCOL MODAL -->
+<div class="modal-bg" id="protocol-modal">
+<div class="modal">
+  <button class="modal-close" onclick="closeModal('protocol-modal')">×</button>
+  <h3 id="pr-modal-title">إضافة بند بروتوكول</h3>
+  <div class="sub">إضافة أو تعديل بند ضمن قائمة البنود والبروتوكولات</div>
+  <input type="hidden" id="pr-edit-index" value="">
+  <div class="field"><label>عنوان البند</label><input id="pr-title" type="text"></div>
+  <div class="field"><label>نص البند / الشرح</label><textarea id="pr-desc" rows="4"></textarea></div>
+  <div class="field"><label>إرفاق وسائط (اختياري)</label>
+    <select id="pr-type">
+      <option value="none">بدون وسائط</option>
+      <option value="image">صورة توضيحية</option>
+      <option value="video">فيديو (رابط يوتيوب أو فيديو مدمج)</option>
+    </select>
+  </div>
+  <div class="field"><label>رابط الصورة أو الفيديو (URL)</label><input id="pr-url" type="url" placeholder="https://..."></div>
+  <button class="btn-gold" style="width:100%;justify-content:center;" onclick="saveProtocol()">حفظ البند</button>
+</div>
+</div>
+
+<!-- ANNOUNCE MODAL -->
+<div class="modal-bg" id="announce-modal">
+<div class="modal">
+  <button class="modal-close" onclick="closeModal('announce-modal')">×</button>
+  <h3>إعلان جديد</h3>
+  <div class="sub">نشر بلاغ رسمي لجميع المنتسبين</div>
+  <div class="field"><label>التصنيف</label><select id="a-tag"><option>رسمي</option><option>تعميم</option><option>تنبيه</option></select></div>
+  <div class="field"><label>العنوان</label><input id="a-title" type="text"></div>
+  <div class="field"><label>نص الإعلان</label><textarea id="a-body" rows="3"></textarea></div>
+  <button class="btn-gold" style="width:100%;justify-content:center;" onclick="addAnnounce()">نشر الإعلان</button>
+</div>
+</div>
+
+<!-- VIO MODAL (ADD/EDIT VIOLATION) -->
+<div class="modal-bg" id="vio-modal">
+<div class="modal">
+  <button class="modal-close" onclick="closeModal('vio-modal')">×</button>
+  <h3 id="vio-modal-title">إضافة مخالفة جديدة</h3>
+  <div class="sub">إدارة بنود لائحة المخالفات والعقوبات</div>
+  <input type="hidden" id="vio-edit-category" value="">
+  <input type="hidden" id="vio-edit-index" value="">
+  <div class="field">
+    <label>قسم المخالفات</label>
+    <select id="vio-cat-select">
+      <option value="officer">مخالفات الشرطة</option>
+      <option value="weapons">مخالفات الأسلحة (مواطنين)</option>
+      <option value="criminal">جرائم السرقات والجرائم الكبرى</option>
+      <option value="traffic">مخالفات مرورية (مواطنين)</option>
+      <option value="general">مخالفات عامة (مواطنين)</option>
+    </select>
+  </div>
+  <div class="field-row">
+    <div class="field"><label>معرف المخالفة (ID)</label><input id="vio-id" type="text" class="mono" placeholder="مثال: 1.1"></div>
+    <div class="field"><label>الغرامة المالية</label><input id="vio-fine" type="text" class="mono" placeholder="مثال: 500$"></div>
+  </div>
+  <div class="field-row">
+    <div class="field"><label>مدة السجن / الشروط</label><input id="vio-prison" type="text" placeholder="مثال: 10 أو -"></div>
+    <div class="field"><label>ملاحظات إضافية</label><input id="vio-extra" type="text" placeholder="اختياري"></div>
+  </div>
+  <div class="field"><label>وصف المخالفة وتفاصيلها</label><textarea id="vio-desc" rows="3"></textarea></div>
+  <button class="btn-gold" style="width:100%;justify-content:center;" onclick="saveViolation()">حفظ المخالفة</button>
+</div>
+</div>
+
+<script>
+// --- أجهزة ونظام الأكواد السرية والأذونات ---
+const SECURITY_KEYS = {
+  ADMIN: "3nbh_1189898",
+  CERT: "35425427",
+  LICENSE: "436464337"
+};
+
+let isAuthenticatedForSession = false;
+
+function checkAuth(requiredKey, msg = "يرجى إدخال الرمز السري للمتابعة:") {
+  if (isAuthenticatedForSession) return true;
+
+  const input = prompt(msg);
+  if (!input) return false;
+
+  if (input === SECURITY_KEYS.ADMIN || input === requiredKey) {
+    isAuthenticatedForSession = true;
+    return true;
+  } else {
+    alert("❌ الرمز السري غير صحيح! تم رفض الإجراء.");
+    return false;
+  }
+}
+
+let isAdmin = true;
+
+// ═══════════════════════════════════════════════════════
+//  نظام التخزين الدائم — Persistent Storage
+//  يستخدم Artifact Storage API للحفظ عبر الجلسات
+//  مع localStorage كـ backup احتياطي
+// ═══════════════════════════════════════════════════════
+
+const _cache = {};   // cache في الذاكرة للقراءة السريعة
+const _pendingSaves = {}; // لتجميع الحفظ وتجنب طلبات كثيرة
+
+async function _artifactGet(key) {
+  try {
+    const result = await window.storage.get('moi_' + key);
+    if (result && result.value !== undefined) {
+      return JSON.parse(result.value);
+    }
+  } catch(e) {}
+  return null;
+}
+
+async function _artifactSet(key, val) {
+  try {
+    await window.storage.set('moi_' + key, JSON.stringify(val));
+    return true;
+  } catch(e) {
+    return false;
+  }
+}
+
+// قراءة البيانات — تعيد القيمة المحفوظة أو القيمة الافتراضية
+function loadData(key, def) {
+  // الكاش هو المصدر الرئيسي — يُحدَّث دائماً من _initStorage
+  if (_cache[key] !== undefined) return _cache[key];
+
+  // fallback لـ localStorage قبل انتهاء _initStorage
+  try {
+    const s = localStorage.getItem('moi_data_' + key);
+    if (s) return JSON.parse(s);
+  } catch(e) {}
+
+  return def;
+}
+
+// حفظ البيانات — يحفظ في الكاش + localStorage + Artifact Storage
+function saveData(key, val) {
+  // حدّث الكاش فوراً
+  _cache[key] = val;
+
+  // احفظ في localStorage كـ backup
+  try {
+    localStorage.setItem('moi_data_' + key, JSON.stringify(val));
+  } catch(e) {}
+
+  // أظهر مؤشر الحفظ
+  _showSaveStatus('saving');
+
+  // احفظ في Artifact Storage (دائم عبر الجلسات)
+  if (_pendingSaves[key]) clearTimeout(_pendingSaves[key]);
+  _pendingSaves[key] = setTimeout(async () => {
+    const ok = await _artifactSet(key, val);
+    delete _pendingSaves[key];
+    // أظهر نتيجة الحفظ
+    if (Object.keys(_pendingSaves).length === 0) {
+      _showSaveStatus(ok ? 'saved' : 'local');
+    }
+  }, 400);
+}
+
+function _showSaveStatus(state) {
+  const el = document.getElementById('save-status');
+  const dot = document.getElementById('save-status-dot');
+  const txt = document.getElementById('save-status-text');
+  if (!el) return;
+  el.style.display = 'flex';
+  el.style.alignItems = 'center';
+  if (state === 'saving') {
+    dot.style.background = '#c9a227';
+    dot.style.boxShadow = '0 0 6px #c9a227';
+    txt.textContent = 'جاري الحفظ...';
+    txt.style.color = '#c9a227';
+  } else if (state === 'saved') {
+    dot.style.background = '#5fbf6a';
+    dot.style.boxShadow = '0 0 6px #5fbf6a';
+    txt.textContent = '✓ محفوظ';
+    txt.style.color = '#5fbf6a';
+    setTimeout(() => { el.style.display = 'none'; }, 2500);
+  } else {
+    dot.style.background = '#c65a63';
+    dot.style.boxShadow = 'none';
+    txt.textContent = '⚠ محلي فقط';
+    txt.style.color = '#c65a63';
+    setTimeout(() => { el.style.display = 'none'; }, 3500);
+  }
+}
+
+// تحميل البيانات من Artifact Storage عند بدء التشغيل
+// القاعدة: Artifact Storage هو المصدر الرئيسي إذا كان أحدث من localStorage
+async function _initStorage() {
+  const keysToLoad = [
+    'leadership_v6',
+    'honors_data_v1',
+    'public_apps_v1',
+    'licenses',
+    'certs',
+    'announce',
+    'leaves',
+    'tutorials',
+    'protocols',
+    'vio_ref_data_v3',
+    'session_user'
+  ];
+
+  for (const key of keysToLoad) {
+    try {
+      // اقرأ من Artifact Storage
+      const artifactVal = await _artifactGet(key);
+
+      if (artifactVal !== null) {
+        // Artifact Storage فيه بيانات — استخدمها وحدّث localStorage
+        _cache[key] = artifactVal;
+        try { localStorage.setItem('moi_data_' + key, JSON.stringify(artifactVal)); } catch(e) {}
+      } else {
+        // Artifact Storage فارغ — اقرأ من localStorage وارفعه لـ Artifact Storage
+        try {
+          const localStr = localStorage.getItem('moi_data_' + key);
+          if (localStr) {
+            const localVal = JSON.parse(localStr);
+            _cache[key] = localVal;
+            // ارفع بيانات localStorage لـ Artifact Storage للمرة الأولى
+            await _artifactSet(key, localVal);
+          }
+        } catch(e) {}
+      }
+    } catch(e) {}
+  }
+}
+
+// مؤشر تحميل — يُظهر رسالة أثناء تحميل البيانات
+function _showLoadingOverlay(show) {
+  let overlay = document.getElementById('_storage-overlay');
+  if (!overlay) {
+    overlay = document.createElement('div');
+    overlay.id = '_storage-overlay';
+    overlay.style.cssText = `
+      position:fixed;inset:0;z-index:9999;
+      background:rgba(10,13,14,0.92);
+      display:flex;flex-direction:column;
+      align-items:center;justify-content:center;gap:16px;
+      font-family:'Cairo',sans-serif;
+    `;
+    overlay.innerHTML = `
+      <div style="width:48px;height:48px;border-radius:50%;border:3px solid #232c31;border-top-color:#c9a227;animation:spin 0.8s linear infinite;"></div>
+      <div style="color:#c9a227;font-size:14px;font-weight:700;">جاري تحميل بيانات الوزارة...</div>
+      <div style="color:#5b6469;font-size:11px;">يرجى الانتظار</div>
+      <style>@keyframes spin{to{transform:rotate(360deg);}}</style>
+    `;
+    document.body.appendChild(overlay);
+  }
+  overlay.style.display = show ? 'flex' : 'none';
+}
+
+const defaultLosMembers = [
+  // --- القيادة العليا والمحكمة العسكرية ---
+  { name: "قيصر بن برق", code: "p1", rank: "عقيد", role: "وزير الداخلية", task: "", sector: "high", photo: "", wiqList: [] },
+  { name: "Enzo Guevara", code: "p2", rank: "مقدم", role: "نائب وزير الداخلية", task: "", sector: "high", photo: "", wiqList: [] },
+  { name: "Diego Guevara", code: "p4", rank: "نقيب", role: "القيادة العسكرية", task: "", sector: "high", photo: "", wiqList: [] },
+  { name: "Markus David", code: "p8", rank: "رائد", role: "القيادة العسكرية", task: "", sector: "high", photo: "", wiqList: [] },
+  { name: "عبدوش الكابو", code: "p7", rank: "رائد", role: "القيادة العسكرية", task: "", sector: "high", photo: "", wiqList: [] },
+  { name: "مهند اوغلو", code: "m1", rank: "نقيب", role: "آمر المحكمة العسكرية", task: "", sector: "court", photo: "", wiqList: [] },
+
+  // --- قطاع لوس ---
+  { name: "جيفارا العاصي", code: "L-1", rank: "رائد", role: "مدير قسم لوس سانتوس", task: "", sector: "los", photo: "", wiqList: [] },
+  { name: "mohamed ali", code: "L2", rank: "نقيب", role: "نائب مدير قسم لوس سانتوس", task: "", sector: "los", photo: "", wiqList: [] },
+  { name: "فارس اوغلو", code: "L 3", rank: "ملازم أول", role: "مسؤول شؤون الضباط - لوس", task: "", sector: "los", photo: "", wiqList: [] },
+  { name: "𝐒𝐥𝐨𝐦𝐚 𝐀𝐧𝐰𝐢𝐞𝐫", code: "L-7", rank: "مقدم", role: "مدير مكتب التحقيقات", task: "", sector: "los", photo: "", wiqList: [] },
+  { name: "Mahmoud AboNoki", code: "L19", rank: "ملازم", role: "ضابط القطاع", task: "", sector: "los", photo: "", wiqList: [] },
+  { name: "فتحيه ابوجبل", code: "L23", rank: "ملازم", role: "ضابط القطاع", task: "", sector: "los", photo: "", wiqList: [] },
+  { name: "Vladimir Roon", code: "L18", rank: "مستجد", role: "منتسب", task: "مسؤول مستجدين لوس", sector: "los", photo: "", wiqList: [] },
+  { name: "اليساندرو مورتي", code: "L20", rank: "مستجد", role: "منتسب", task: "", sector: "los", photo: "", wiqList: [] },
+  { name: "تندر", code: "L21", rank: "مستجد", role: "منتسب", task: "", sector: "los", photo: "", wiqList: [] },
+  { name: "فرانكو تسلا", code: "L22", rank: "مستجد", role: "منتسب", task: "", sector: "los", photo: "", wiqList: [] },
+  { name: "𝐿𝑢𝑐𝑎𝑠 𝑆𝑙𝑖𝑣𝑎", code: "L27", rank: "رئيس رقباء", role: "منتسب", task: "", sector: "los", photo: "", wiqList: [] },
+  { name: "محمد ترهوني", code: "L41", rank: "رقيب", role: "منتسب", task: "", sector: "los", photo: "", wiqList: [] },
+  { name: "بلقاسم", code: "L42", rank: "رقيب", role: "منتسب", task: "", sector: "los", photo: "", wiqList: [] },
+  { name: "JAMES HOPPER", code: "L43", rank: "رقيب", role: "منتسب", task: "", sector: "los", photo: "", wiqList: [] },
+  { name: "هنتر ليو", code: "L44", rank: "رقيب", role: "منتسب", task: "", sector: "los", photo: "", wiqList: [] },
+  { name: "Ahmed Sbiga", code: "L45", rank: "رقيب", role: "منتسب", task: "", sector: "los", photo: "", wiqList: [] },
+  { name: "مسعود سعدون", code: "L46", rank: "رقيب", role: "منتسب", task: "", sector: "los", photo: "", wiqList: [] },
+  { name: "محمد قندوز", code: "L47", rank: "رقيب", role: "منتسب", task: "", sector: "los", photo: "", wiqList: [] },
+  { name: "علي الهيشي", code: "L61", rank: "عريف", role: "منتسب", task: "", sector: "los", photo: "", wiqList: [] },
+  { name: "محمد الهيشي", code: "L62", rank: "عريف", role: "منتسب", task: "", sector: "los", photo: "", wiqList: [] },
+  { name: "قيس بن برق", code: "L63", rank: "عريف", role: "منتسب", task: "", sector: "los", photo: "", wiqList: [] },
+  { name: "mohamed Khaled", code: "L65", rank: "عريف", role: "منتسب", task: "", sector: "los", photo: "", wiqList: [] },
+  { name: "شونكي حفيان", code: "L81", rank: "جندي أول", role: "منتسب", task: "", sector: "los", photo: "", wiqList: [] },
+  { name: "عثمان اشلي", code: "L82", rank: "جندي أول", role: "منتسب", task: "", sector: "los", photo: "", wiqList: [] },
+  { name: "نوفل سحتت", code: "L83", rank: "جندي أول", role: "منتسب", task: "", sector: "los", photo: "", wiqList: [] },
+  { name: "Yousef Shetwi", code: "L84", rank: "جندي أول", role: "منتسب", task: "", sector: "los", photo: "", wiqList: [] },
+  { name: "Fuoco nero", code: "L106", rank: "جندي", role: "منتسب", task: "", sector: "los", photo: "", wiqList: [] },
+  { name: "بكر بوغباق", code: "L107", rank: "جندي", role: "منتسب", task: "", sector: "los", photo: "", wiqList: [] },
+  { name: "Lara Walker", code: "L129", rank: "جندي", role: "منتسب", task: "", sector: "los", photo: "", wiqList: [] },
+  { name: "عطيه سعود", code: "L130", rank: "جندي", role: "منتسب", task: "", sector: "los", photo: "", wiqList: [] },
+  { name: "شرشبيل منصور", code: "L134", rank: "مستجد", role: "منتسب", task: "", sector: "los", photo: "", wiqList: [] },
+  { name: "Leonardo La Russo", code: "L135", rank: "مستجد", role: "منتسب", task: "", sector: "los", photo: "", wiqList: [] },
+  { name: "TNGO ABSE", code: "L136", rank: "مستجد", role: "منتسب", task: "", sector: "los", photo: "", wiqList: [] },
+  { name: "peter altshabo", code: "L137", rank: "مستجد", role: "منتسب", task: "", sector: "los", photo: "", wiqList: [] },
+  { name: "تامر الجبار", code: "L138", rank: "مستجد", role: "منتسب", task: "", sector: "los", photo: "", wiqList: [] },
+  { name: "TIAHGO AOGLO", code: "L139", rank: "مستجد", role: "منتسب", task: "", sector: "los", photo: "", wiqList: [] },
+
+  // --- قطاع الشرف ---
+  { name: "Adrien mohamed", code: "C-1", rank: "نقيب", role: "مدير قسم الشرف", task: "", sector: "honor", photo: "", wiqList: [] },
+  { name: "SOLTAN DETROIT", code: "C-2", rank: "ملازم أول", role: "نائب مدير قسم الشرف", task: "", sector: "honor", photo: "", wiqList: [] },
+  { name: "emilia clarke", code: "C-3", rank: "ملازم أول", role: "مسؤول شؤون الضباط - الشرف", task: "", sector: "honor", photo: "", wiqList: [] },
+  { name: "القلوني اامشلوح", code: "C4", rank: "ملازم", role: "الشؤون الإدارية - الشرف", task: "", sector: "honor", photo: "", wiqList: [] },
+  { name: "Sasha Vera", code: "C-6", rank: "ملازم", role: "ضابط القطاع", task: "", sector: "honor", photo: "", wiqList: [] },
+  { name: "صهيب ابو جبل", code: "C8", rank: "ملازم", role: "ضابط القطاع", task: "", sector: "honor", photo: "", wiqList: [] },
+  { name: "Tyler Detroit", code: "C-9", rank: "ملازم", role: "ضابط القطاع", task: "", sector: "honor", photo: "", wiqList: [] },
+  { name: "صقر أبو حرب", code: "C14", rank: "رئيس رقباء", role: "منتسب", task: "", sector: "honor", photo: "", wiqList: [] },
+  { name: "Arleen Elora", code: "C16", rank: "رئيس رقباء", role: "منتسب", task: "", sector: "honor", photo: "", wiqList: [] },
+  { name: "Ibrahim Alfsy", code: "C17", rank: "رئيس رقباء", role: "منتسب", task: "", sector: "honor", photo: "", wiqList: [] },
+  { name: "زاخاري كلاشوف", code: "C18", rank: "رئيس رقباء", role: "منتسب", task: "", sector: "honor", photo: "", wiqList: [] },
+  { name: "Sohieb Waleed", code: "C24", rank: "رقيب أول", role: "منتسب", task: "", sector: "honor", photo: "", wiqList: [] },
+  { name: "SANOOD AMAZIGE", code: "C31", rank: "رقيب", role: "منتسب", task: "مسؤول مستجدين الشرف", sector: "honor", photo: "", wiqList: [] },
+  { name: "جعفر الطيار", code: "C32", rank: "رقيب", role: "منتسب", task: "", sector: "honor", photo: "", wiqList: [] },
+  { name: "محمد سويسي", code: "C33", rank: "رقيب", role: "منتسب", task: "", sector: "honor", photo: "", wiqList: [] },
+  { name: "حمد ابوجبل", code: "C34", rank: "رقيب", role: "منتسب", task: "", sector: "honor", photo: "", wiqList: [] },
+  { name: "عسكر ديترويت", code: "C35", rank: "رقيب", role: "منتسب", task: "", sector: "honor", photo: "", wiqList: [] },
+  { name: "سند شوشان", code: "c50", rank: "عريف", role: "منتسب", task: "", sector: "honor", photo: "", wiqList: [] },
+  { name: "AYHEM DETROIT", code: "c51", rank: "عريف", role: "منتسب", task: "", sector: "honor", photo: "", wiqList: [] },
+  { name: "جون ناجسوك", code: "c53", rank: "عريف", role: "منتسب", task: "", sector: "honor", photo: "", wiqList: [] },
+  { name: "olivia alpha", code: "C55", rank: "عريف", role: "منتسب", task: "", sector: "honor", photo: "", wiqList: [] },
+  { name: "بوراوي", code: "C58", rank: "عريف", role: "منتسب", task: "", sector: "honor", photo: "", wiqList: [] },
+  { name: "james Benson", code: "C65", rank: "جندي أول", role: "منتسب", task: "", sector: "honor", photo: "", wiqList: [] },
+  { name: "Tony Scars", code: "C70", rank: "جندي أول", role: "منتسب", task: "", sector: "honor", photo: "", wiqList: [] },
+  { name: "Nikolai Kazmir", code: "C90", rank: "جندي", role: "منتسب", task: "", sector: "honor", photo: "", wiqList: [] },
+  { name: "Adrian Wolfe", code: "C91", rank: "جندي", role: "منتسب", task: "", sector: "honor", photo: "", wiqList: [] },
+  { name: "EL mencho Oseguera", code: "c92", rank: "جندي", role: "منتسب", task: "", sector: "honor", photo: "", wiqList: [] },
+  { name: "فراس خالد", code: "C93", rank: "جندي", role: "منتسب", task: "", sector: "honor", photo: "", wiqList: [] },
+  { name: "JAX TELLER", code: "C96", rank: "جندي", role: "منتسب", task: "", sector: "honor", photo: "", wiqList: [] },
+  { name: "carlos razor", code: "c116", rank: "مستجد", role: "منتسب", task: "", sector: "honor", photo: "", wiqList: [] },
+  { name: "محمد طابونة", code: "c117", rank: "مستجد", role: "منتسب", task: "", sector: "honor", photo: "", wiqList: [] },
+  { name: "تاكيشي الحاج", code: "c120", rank: "مستجد", role: "منتسب", task: "", sector: "honor", photo: "", wiqList: [] },
+  { name: "Tchico Zane", code: "c124", rank: "مستجد", role: "منتسب", task: "", sector: "honor", photo: "", wiqList: [] },
+  { name: "olivar alpha", code: "c126", rank: "مستجد", role: "منتسب", task: "", sector: "honor", photo: "", wiqList: [] },
+  { name: "Adele Bradley", code: "c136", rank: "مستجد", role: "منتسب", task: "", sector: "honor", photo: "", wiqList: [] },
+  { name: "abdo lkhandro", code: "C140", rank: "مستجد", role: "منتسب", task: "", sector: "honor", photo: "", wiqList: [] },
+  { name: "سنفرا الصقر", code: "C200", rank: "مستجد", role: "منتسب", task: "", sector: "honor", photo: "", wiqList: [] }
+];
+
+const defaultHonorsData = {
+  officer_month: { code: "", note: "" },
+  star_soldier: { code: "", note: "" },
+  best_dispatch: { code: "", note: "" },
+  soldier_week: { code: "", note: "" }
+};
+
+// المتغيرات تُملأ بعد تحميل البيانات في DOMContentLoaded
+let leadershipData = [];
+let honorsData     = {};
+let publicAppsData = [];
+let licenseData    = [];
+let certData       = [];
+let announceData   = [];
+let leaveData      = [];
+let tutorialData   = [];
+let protocolsData  = [];
+
+const updatedVioRefData = {
+  officer: [
+    {id:'1.1', desc:'عدم الالتزام بالقواعد المرورية - مثل التفحيط او قطع اشارات مرورية بدون سبب', fine:'-', prison:'5 خدمات اجتماعية'},
+    {id:'1.2', desc:'التوجه بدورية مشتركة بدون اذن', fine:'-', prison:'3 خدمات اجتماعية'},
+    {id:'1.3', desc:'عدم استخدام سيفتي في وجود حاله او استخدامه بدون حاله', fine:'-', prison:'2 خدمات اجتماعية'},
+    {id:'1.4', desc:'تغير التوجيه واستلام مناطق اخرى بدون اذن مركز العمليات', fine:'-', prison:'2 XP'},
+    {id:'1.5', desc:'اهمال الدورية الخاصه بك', fine:'-', prison:'2 XP + انزال انذار شفهي'},
+    {id:'1.6', desc:'اخذ غفوة بدون اذن', fine:'-', prison:'انزال تحذير وظيفي + 3XP'},
+    {id:'1.7', desc:'عدم الرد على مركز العمليات بدون سبب مقنع', fine:'-', prison:'4 XP'},
+    {id:'1.8', desc:'عدم التعامل مع الحالات بجديه', fine:'-', prison:'3 XP'},
+    {id:'1.9', desc:'عدم تسجيل القضايا في نظام الشرطة', fine:'-', prison:'-'},
+    {id:'1.10', desc:'خروج المستجد بدورية منفرده - يجب ان يكون لديه مرافق', fine:'-', prison:'2 خدمات (تحذير شفوي)'},
+    {id:'1.11', desc:'تسريحات شعر غير لائقة + اضافة وشم على الوجه', fine:'-', prison:'4 XP'},
+    {id:'2.1', desc:'تفعيل عداد الاولوية او الاستنفار الاماي بدون اي سبب مقنع', fine:'-', prison:'5 خدمات اجتماعية'},
+    {id:'2.2', desc:'صدم سيارة في حالة مطاردة', fine:'-', prison:'4 اعمال شاقة'},
+    {id:'2.3', desc:'مداهمة موقع بدون اذن', fine:'-', prison:'4XP + انزال انذار'},
+    {id:'2.4', desc:'التوجه لحالات بدون اذن مركز العمليات او امر من الرتب العليا', fine:'-', prison:'خصم 5XP + اعمال شاقة 5+'},
+    {id:'2.5', desc:'عدم الالتزام ببروتوكولات الراديو', fine:'-', prison:'3 XP'},
+    {id:'2.6', desc:'ترك مركبة مهملة (في موقع سرقات )', fine:'-', prison:'-3XP'},
+    {id:'2.7', desc:'سجن المواطن بدون اي سبب مقنع او ادلة كافية', fine:'-', prison:'انزال تحذير وظيفي + -3XP'},
+    {id:'2.8', desc:'مصادرة اغراض لا يحق لك مصادرتها', fine:'-', prison:'انزال تحذير وظيفي 5+ خدمات'},
+    {id:'2.9', desc:'عدم الالتزام بالزي العسكري المخصص بالرتبه', fine:'-', prison:'انزال تحذير وظيفي + 5xp'},
+    {id:'2.10', desc:'عدم احترام المواطنين', fine:'-', prison:'انزال انذار وظيفي + -10XP'},
+    {id:'2.11', desc:'عدم احترام الزملاء', fine:'-', prison:'انزال رتبة'},
+    {id:'2.12', desc:'اضافة او تقليل القضايا على المواطن بدون سبب او اذن', fine:'-', prison:'6 خدمات'},
+    {id:'2.14', desc:'خروج بدون بادي كام', fine:'-', prison:'خصم 2XP'},
+    {id:'3.1', desc:'تخريب او عدم الالتزام بشروط الخروج الامن', fine:'-', prison:'5XP + انذار وظيفي'},
+    {id:'3.2', desc:'عدم الالتزام بأولويات العسكري', fine:'-', prison:'يتم محاسبة العمليات'},
+    {id:'3.3', desc:'عدم ترك مسافه امنه بين الدوريات في المطاردات', fine:'-', prison:'خصم 3 XP'},
+    {id:'3.4', desc:'عمليات من مركز الشرطه بدون سبب مقنع او المشارك', fine:'-', prison:'خصم 3 XP'},
+    {id:'3.5', desc:'التهرب من استلام مركز العمليات', fine:'-', prison:'انزال تحذير وظيفي + 10XP'},
+    {id:'3.6', desc:'الاستهتار في الميدان وعدم الانضباط', fine:'-', prison:'خصم 10XP + انذار وظيفي'},
+    {id:'3.7', desc:'تهريب الاسلحه او اي غرض من غرفة الادلة', fine:'-', prison:'محكمه عسكريه'},
+    {id:'3.8', desc:'قبول الرشوه و الاتفاقيات الغير شرعيه مع المجرمين', fine:'-', prison:'محكمه عسكريه'},
+    {id:'3.9', desc:'عدم التفاعل في الميدان', fine:'-', prison:'انزال تحذير وظيفي + 10 اعمال شاقة'},
+    {id:'3.10', desc:'اخذ غفوة اكثر من 10 دقيقة', fine:'-', prison:'3XP'},
+    {id:'4.1', desc:'عدم الالتزام بقوانين وزارة الداخلية و البروتوكولات بشكل عام', fine:'-', prison:'علي حسب بند'},
+    {id:'4.2', desc:'تهريب المجرمين من السجن او التعاون مع المطلوبين', fine:'-', prison:'محكمه عسكريه'},
+    {id:'4.3', desc:'فرض السلطه او استخدامها بغير حق', fine:'-', prison:'انزال تحذير وظيفي + 5 خدمة'},
+    {id:'4.4', desc:'تفشيل التفاوض عمدا', fine:'-', prison:'انذار وظيفي + 5 XP'},
+    {id:'4.5', desc:'عدم الانصياع الى اوامر الرتب العليا او الكذب عليهم', fine:'-', prison:'انزال رتبة + 20XP + خدمات 5'},
+    {id:'4.7', desc:'اطلاق النار بدون سبب مقنع', fine:'-', prison:'تحال سلطات العليا'},
+    {id:'4.9', desc:'عدم الالتزام بالعدد الاقصى للحالات', fine:'-', prison:'تحال سلطات العليا'},
+    {id:'5.1', desc:'عدم الأنبضاط داخل الصف العسكري', fine:'-', prison:'10 XP'},
+    {id:'5.3', desc:'تشويه سمعة وزارة الداخلية بأي طريقة ممكنه', fine:'-', prison:'فصل'},
+    {id:'5.4', desc:'خيانة وزارة الداخلية او الامانة بشكل عام', fine:'-', prison:'محكمه عسكريه'},
+    {id:'5.5', desc:'التعاون مع افراد العصابات', fine:'-', prison:'محكمه عسكريه'}
+  ],
+  weapons: [
+    {id:'W-01', desc:'سلاح غير مرخص', fine:'-', prison:'-', extra:'سحب السلاح / في حالة القبض عليه في حالة مفتوحة (تبادل إطلاق نار): ضعف المخالفة + مصادرة السلاح'},
+    {id:'W-02', desc:'سلاح مرخص', fine:'3000$', prison:'-', extra:'في حالة القبض عليه في حالة مفتوحة (تبادل إطلاق نار): سحب الترخيص'}
+  ],
+  criminal: [
+    {id:'C-01', desc:'سرقة معمل تعدين', fine:'500$', prison:'5', extra:'(حالة مفتوحة)'},
+    {id:'C-02', desc:'سرقة منازل', fine:'500$', prison:'3', extra:'-'},
+    {id:'C-03', desc:'سرقة المواطنين', fine:'500$', prison:'5', extra:'سرقة أموال أو أغراض المواطنين'},
+    {id:'C-04', desc:'سرقة سيارة', fine:'500$', prison:'3', extra:'سرقة سيارة مدني أو مواطن'},
+    {id:'C-05', desc:'سرقة بقالة / سرقة ATM', fine:'1,500$', prison:'7', extra:'سرقة البقالات أو المتاجر أو الصراف الآلي'},
+    {id:'C-06', desc:'سرقة محل أبل', fine:'1,500$', prison:'7', extra:'-'},
+    {id:'C-07', desc:'سرقة متجر الأسلحة', fine:'2,000$', prison:'10', extra:'سرقة القارب الكبير الموجود في البحر'},
+    {id:'C-08', desc:'سرقة مصرف فليكا', fine:'3,000$', prison:'12', extra:'-'},
+    {id:'C-09', desc:'سرقة الخياط', fine:'3,000$', prison:'12', extra:'-'},
+    {id:'C-10', desc:'سرقة لانشة البحرية', fine:'3,200$', prison:'10', extra:'-'},
+    {id:'C-11', desc:'سرقة المجوهرات', fine:'3,000$', prison:'12', extra:'-'},
+    {id:'C-12', desc:'سرقة الخزينة السرية', fine:'3,500$', prison:'12', extra:'-'},
+    {id:'C-13', desc:'سرقة MAZE BANK', fine:'3,500$', prison:'15', extra:'-'},
+    {id:'C-14', desc:'سرقة البنك المركزي', fine:'6,000$', prison:'25', extra:'-'},
+    {id:'C-15', desc:'سرقة قطار الشحن', fine:'1,500$', prison:'12', extra:'-'},
+    {id:'C-16', desc:'سرقة باخرة الشحن', fine:'2,500$', prison:'12', extra:'-'},
+    {id:'C-17', desc:'سرقة شاحنة السيارات', fine:'1,000$', prison:'6', extra:'-'},
+    {id:'C-18', desc:'سرقة بنك بوليتو', fine:'4,000$', prison:'17', extra:'-'},
+    {id:'C-19', desc:'سرقة شاحنة البنك', fine:'1,500$', prison:'8', extra:'-'},
+    {id:'C-20', desc:'مرافقة مجرم', fine:'1,500$', prison:'10', extra:'التواجد مع المجرم في مسرح الجريمة'},
+    {id:'C-21', desc:'مساعدة وتحريض', fine:'3,000$', prison:'10', extra:'مساعدة المطلوب من الشرطة أو التحريض على الإجرام'},
+    {id:'C-22', desc:'محاولة اختطاف', fine:'3,000$', prison:'15', extra:'محاولة خطف مواطن أو شرطي'},
+    {id:'C-23', desc:'اختطاف مواطن', fine:'4,000$', prison:'20', extra:'-'},
+    {id:'C-24', desc:'قتل أو اختطاف رجل الدولة', fine:'8,000$', prison:'60', extra:'-'},
+    {id:'C-25', desc:'تبادل إطلاق نار', fine:'6,000$', prison:'30', extra:'لتبادل إطلاق النار بين المواطنين بهدف الانتقام والدفاع عن النفس'},
+    {id:'C-26', desc:'محاولة تهريب مجرم', fine:'-', prison:'-', extra:'محاولة تهريب مجرمين داخل السجن أو من مركبات شرطة أو من موقع جريمة (العقوبة: نصف التهمة الموجهة للمجرم)'},
+    {id:'C-27', desc:'قتل عمدا', fine:'6,000$', prison:'40', extra:'قتل المواطن أو الشرطي عمداً بسلاح قاتل أو عن طريق الصدم'},
+    {id:'C-28', desc:'محاولة القتل', fine:'4,000$', prison:'25', extra:'محاولة قتل المواطن أو الشرطي بسلاح قاتل أو عن طريق الصدم'}
+  ],
+  traffic: [
+    {id:'T-01',desc:'قطع الإشارة — قطع الإشارة الحمراء',fine:'400$',prison:'-'},
+    {id:'T-02',desc:'وقوف خاطئ (حجز مركبة) — حجز المركبات بصفة عامة في حالة الوقوف الخاطئ',fine:'1,000$',prison:'-'},
+    {id:'T-03',desc:'تجاوز السرعة — داخل المدينة 90 / خارج المدينة 120',fine:'500$',prison:'-'},
+    {id:'T-04',desc:'عكس السير — عدم الالتزام بالمسارات المحددة',fine:'1,000$',prison:'-'},
+    {id:'T-05',desc:'السيارة المعتمة — قيادة مركبة معتمة [مظلمة]',fine:'2,000$',prison:'-'},
+    {id:'T-06',desc:'القيادة المتهورة — قيادة تشكل خطر على حياة المواطنين (تخطيط أو صدم)',fine:'2,000$',prison:'-'},
+    {id:'T-07',desc:'عدم استخدام إنارة المركبة — عدم تشغيل أنوار المركبة ليلاً',fine:'500$',prison:'-'},
+    {id:'T-08',desc:'عدم حمل هوية — أن الشخص لا يملك ما يثبت هويته',fine:'2,500$',prison:'-'},
+    {id:'T-09',desc:'عدم حمل رخصة قيادة — القيادة بدون الحصول على رخصة القيادة (حجز المركبة)',fine:'1,500$',prison:'-'},
+    {id:'T-10',desc:'القيادة تحت تأثير المسكرات — قيادة المركبة تحت تأثير مشروبات روحية أو المخدرات (ضعف المخالفة)',fine:'3,000$',prison:'3 أشهر'},
+    {id:'T-11',desc:'عدم الإفساح لسيارات الطوارئ — عدم الابتعاد عن سيارات الطوارئ في حال تشغيل صفارات الإنذار',fine:'1,500$',prison:'-'},
+    {id:'T-12',desc:'عدم الالتزام بالطرق المحددة + تعريض حياة المواطنين للخطر — بجميع الطرق سواء وعرة أو مزفلتة (حجز المركبة)',fine:'1,500$',prison:'-'},
+    {id:'T-13',desc:'الهروب من الشرطة — بواسطة الأقدام أو المركبة (ضعف المخالفة + على كل شيء تم تدميره)',fine:'3,000$',prison:'8 أشهر'},
+    {id:'T-14',desc:'تدمير ممتلكات الدولة — مثال: إشارة المرور',fine:'1,500$',prison:'-'},
+    {id:'T-15',desc:'تخريب المنظر العام لشوارع الدولة — مثال: إظهار المواهب الفنية على جدران الدولة',fine:'1,500$',prison:'-'},
+    {id:'T-16',desc:'تعديل المركبات بدون ترخيص — مركبات معدلة بدون ترخيص من قسم الشرطة',fine:'2,000$',prison:'-'},
+    {id:'T-17',desc:'تعديل مركبات مخالف — مثل النيترو والتيربو وعجلات التفحيط والتعليم (سحب الترخيص)',fine:'3,000$',prison:'-'}
+  ],
+  general: [
+    {id:'G-01',desc:'مخالفة ذوق عام — اللبس، الكلام (ضعف المخالفة)',fine:'1,500$',prison:'3 أشهر'},
+    {id:'G-02',desc:'إزعاج المواطنين — رفع الصوت والتطاول على المواطنين وتشغيل الأصوات (ضعف المخالفة)',fine:'1,000$',prison:'5 أشهر'},
+    {id:'G-03',desc:'لبس ماسك فالمناطق العامة (ضعف المخالفة)',fine:'2,500$',prison:'-'},
+    {id:'G-04',desc:'إزعاج السلطات — رفع الصوت والتطاول على الشرطة وتشغيل الأصوات (ضعف المخالفة)',fine:'5,000$',prison:'20 شهر'},
+    {id:'G-05',desc:'الكذب على رجال الأمن — الكذب بجميع أنواعه (ضعف المخالفة)',fine:'1,000$',prison:'8 أشهر'},
+    {id:'G-06',desc:'استهزاء برجال الأمن — بأي طريقة يقصد بها رجال الأمن (ضعف المخالفة)',fine:'10,000$',prison:'60 شهر'},
+    {id:'G-07',desc:'إهانة رجل شرطة — سب أو شتم شرطي أو إهانته بأي نوع من الأنواع (خارج الدوام الرسمي — تحال للإدارة)',fine:'تحال للإدارة',prison:'-'},
+    {id:'G-08',desc:'عدم الانصياع إلى أوامر الشرطة — رفض أوامر الشرطة وعدم الاهتمام بها (ضعف المخالفة)',fine:'5,000$',prison:'20 شهر'},
+    {id:'G-09',desc:'بلاغ كاذب — إبلاغ الشرطة ببلاغ كاذب أو غير صحيح (ضعف المخالفة)',fine:'2,500$',prison:'-'},
+    {id:'G-10',desc:'التدخل بشؤون الشرطة — التدخل بأي أمر يخص الشرطة (ضعف المخالفة)',fine:'4,000$',prison:'20 شهر'},
+    {id:'G-11',desc:'تحرش — بأي نوع من الأنواع (ضعف المخالفة)',fine:'500$',prison:'10 أشهر'},
+    {id:'G-12',desc:'الرشوة — محاولة إقناع الشرطي لأخذ الرشوة (ضعف المخالفة + أخذ الرشوة وسجنه)',fine:'نصف قيمة الرشوة',prison:'10 أشهر'},
+    {id:'G-13',desc:'شهادة الزور — الكذب والاحتيال والإدلاء بشهادة زور أمام القضاء (ضعف المخالفة)',fine:'3,000$',prison:'5 أشهر'},
+    {id:'G-14',desc:'الدخول إلى مناطق محظورة بالمركز — مثل المكاتب والزنازين (ضعف المخالفة)',fine:'5,000$',prison:'50 شهر'},
+    {id:'G-15',desc:'تجارة الممنوعات — بالمواد الممنوعة مثل المشروبات الروحية أو المخدرات (ضعف المخالفة)',fine:'2,000$',prison:'8 أشهر'},
+    {id:'G-16',desc:'حيازة الممنوعات — مثال: حيازة الحشيش أو المخدرات والكلبتش (ضعف المخالفة)',fine:'2,000$',prison:'5 أشهر'},
+    {id:'G-17',desc:'بيع ممنوعات — مثال: بيع الكوك والحشيش وغيره (ضعف المخالفة)',fine:'2,500$',prison:'7 أشهر'},
+    {id:'G-18',desc:'الحضور إلى مركز الشرطة بغرض طلب الأموال (ضعف المخالفة)',fine:'1,000$',prison:'40 شهر'},
+    {id:'G-19',desc:'الاشتباك بالأيادي — اعتداء شخص على شخص بواسطة الأيادي (ضعف المخالفة + التعهد بعدم تكرار المخالفة)',fine:'1,000$',prison:'7 أشهر'},
+    {id:'G-20',desc:'تصنيع ميت — بواسطة الكرافان، مصادرة الكرافان بقيمة 10,000$ (ضعف المخالفة + التعهد بعدم تكرار المخالفة)',fine:'2,500$',prison:'6 أشهر'},
+    {id:'G-21',desc:'حيازة مونشاين — حيازة 5 قطع كراك أو أقل تُعد حيازة (ضعف المخالفة + التعهد بعدم تكرار المخالفة)',fine:'1,000$',prison:'4 أشهر'},
+    {id:'G-22',desc:'تجارة مونشاين — حيازة أكثر من 10 قطع كراك تُعد تجارة (ضعف المخالفة + التعهد بعدم تكرار المخالفة)',fine:'2,500$',prison:'10 أشهر'},
+    {id:'G-23',desc:'مورد كراك — حيازة 25 قطعة أو أكثر يُحوّل للمحكمة ويُعتبر تاجر كبير (يؤخذ للمحكمة)',fine:'-',prison:'إنفرادي'}
+  ]
+};
+
+let vioRefData = updatedVioRefData; // سيُحدَّث في DOMContentLoaded
+
+const roleHierarchy = {
+  'وزير الداخلية': 1, 'نائب وزير الداخلية': 2, 'القيادة العسكرية': 3,
+  'آمر المحكمة العسكرية': 4, 'نائب آمر المحكمة العسكرية': 5, 'قائد الشرطة': 6,
+  'مسؤول وحدة الانضباط': 7, 'نائب مسؤول وحدة الانضباط': 8, 'عضو وحدة الانضباط': 9,
+  'مدير قسم لوس سانتوس': 10, 'نائب مدير قسم لوس سانتوس': 11, 'مدير قسم الشرف': 12,
+  'نائب مدير قسم الشرف': 13, 'مسؤول الكلية العسكرية': 14, 'مدير مكتب التحقيقات': 15,
+  'مسؤول كلية الطيران': 16, 'مسؤول شؤون الضباط - لوس': 17, 'مسؤول شؤون الضباط - الشرف': 18,
+  'الشؤون الإدارية - لوس': 19, 'الشؤون الإدارية - الشرف': 20, 'ضابط القطاع': 21,
+  'منتسب': 100
+};
+
+const rankHierarchy = {
+  'فريق أول': 1, 'فريق': 2, 'لواء': 3, 'عميد': 4, 'عقيد': 5, 'مقدم': 6,
+  'رائد': 7, 'نقيب': 8, 'ملازم أول': 9, 'ملازم': 10, 'رئيس رقباء': 11,
+  'رقيب أول': 12, 'رقيب': 13, 'عريف': 14, 'جندي أول': 15, 'جندي': 16, 'مستجد': 17
+};
+
+let sessionStart=null, timerInt=null;
+const wiqEmojis = { 'شهادة هيلي': '🚁', 'شهادة سبيد يونت': '🏎️', 'شهادة تحقيق': '🔍', 'شهادة موتر سايكل': '🏍️' };
+
+window.addEventListener('DOMContentLoaded', async () => {
+  // أظهر مؤشر التحميل
+  _showLoadingOverlay(true);
+
+  // حمّل البيانات من Artifact Storage
+  await _initStorage();
+
+  // ملء المتغيرات من الكاش المحدَّث (Artifact Storage > localStorage > defaults)
+  leadershipData = loadData('leadership_v6', defaultLosMembers);
+  honorsData     = loadData('honors_data_v1', defaultHonorsData);
+  publicAppsData = loadData('public_apps_v1', []);
+  licenseData    = loadData('licenses', []);
+  certData       = loadData('certs', []);
+  announceData   = loadData('announce', []);
+  leaveData      = loadData('leaves', []);
+  tutorialData   = loadData('tutorials', []);
+  protocolsData  = loadData('protocols', []);
+  vioRefData     = loadData('vio_ref_data_v3', updatedVioRefData);
+
+  // حماية: لا تستبدل بيانات حقيقية بالافتراضية
+  if (!leadershipData || leadershipData.length === 0) leadershipData = defaultLosMembers;
+  if (!honorsData || Object.keys(honorsData).length === 0) honorsData = defaultHonorsData;
+
+  // أخفِ مؤشر التحميل
+  _showLoadingOverlay(false);
+
+  // تحقق من الجلسة المحفوظة
+  const savedUser = loadData('session_user', null);
+  if (savedUser) {
+    document.getElementById('f-name').value = savedUser.name || '';
+    document.getElementById('f-code').value = savedUser.code || '';
+    document.getElementById('f-pass').value = savedUser.pass || '';
+    document.getElementById('remember-me').checked = true;
+    tryLogin(true);
+  }
+});
+
+function tryLogin(isAuto = false){
+  const name=document.getElementById('f-name').value.trim();
+  const code=document.getElementById('f-code').value.trim();
+  const pass=document.getElementById('f-pass').value.trim();
+  const remember=document.getElementById('remember-me').checked;
+  const err=document.getElementById('login-err');
+
+  if(!name||!code||!pass){if(!isAuto) err.style.display='block';return;}
+  err.style.display='none';
+
+  if (remember) saveData('session_user', { name, code, pass });
+  else {
+    localStorage.removeItem('moi_data_session_user');
+    try { window.storage.delete('moi_session_user'); } catch(e) {}
+    delete _cache['session_user'];
+  }
+
+  document.getElementById('u-name').textContent=name;
+  document.getElementById('u-rank').textContent='كود: '+code;
+  document.getElementById('u-avatar').textContent=name.trim().charAt(0);
+  document.getElementById('login-screen').style.display='none';
+  document.getElementById('dash').style.display='flex';
+  sessionStart=Date.now();
+  timerInt=setInterval(()=>{
+    const s=Math.floor((Date.now()-sessionStart)/1000);
+    document.getElementById('session-time').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  },1000);
+  document.getElementById('ticker-track').innerHTML=[
+    'اذكر الله &middot; لا إله إلا الله',
+    'الالتزام بالزي الرسمي أثناء الدوام إلزامي لجميع المنتسبين',
+    'يرجى مراجعة البروتوكولات الجديدة قبل بدء الدوريات',
+    'وزارة الداخلية &middot; نيوبكسل &middot; جميع الحقوق محفوظة'
+  ].join(' &nbsp;&nbsp;&#9670;&nbsp;&nbsp; ');
+  renderAll();
+}
+
+function logout(){
+  clearInterval(timerInt);
+  isAuthenticatedForSession = false;
+  localStorage.removeItem('moi_data_session_user');
+  try { window.storage.delete('moi_session_user'); } catch(e) {}
+  delete _cache['session_user'];
+  document.getElementById('dash').style.display='none';
+  document.getElementById('login-screen').style.display='flex';
+  ['f-name','f-code','f-pass'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('remember-me').checked = false;
+}
+
+['f-name','f-code','f-pass'].forEach(id=>{
+  document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')tryLogin();});
+});
+
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebar-overlay').classList.toggle('show');
+}
+
+document.querySelectorAll('.nav-item').forEach(item=>{
+  item.addEventListener('click',()=>{
+    document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    item.classList.add('active');
+    document.getElementById(item.dataset.panel).classList.add('active');
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sidebar-overlay').classList.remove('show');
+  });
+});
+
+function openModal(id){
+  if(id === 'cert-modal') {
+    if(!checkAuth(SECURITY_KEYS.CERT, "أدخل الرمز السري لإصدار شهادة حسن سير وسلوك:")) return;
+  } else if(id === 'license-modal') {
+    if(!checkAuth(SECURITY_KEYS.LICENSE, "أدخل الرمز السري لإصدار ترخيص سلاح:")) return;
+  } else if(id !== 'cert-view-modal' && id !== 'public-form-modal') {
+    if(!checkAuth(SECURITY_KEYS.ADMIN, "أدخل الرمز السري للأدمن للوصول:")) return;
+  }
+  document.getElementById(id).classList.add('show');
+}
+
+function closeModal(id){document.getElementById(id).classList.remove('show');}
+
+function todayStr(){
+  const d = new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+
+function renderAll(){
+  renderHonors();
+  renderPublicApps();
+  renderLeadership(document.querySelector('[data-sector].on')?.dataset.sector || 'high'); 
+  renderLicenses(); 
+  renderCerts();
+  renderAnnounce(); 
+  renderLeaves(); 
+  renderTutorials();
+  renderProtocols();
+  renderVioRef(document.querySelector('[data-vref].on')?.dataset.vref || 'officer'); 
+  renderHome();
+  populateLeaveMemberSelect();
+}
+
+function renderHome(){
+  document.getElementById('stat-total').textContent = leadershipData.length;
+  document.getElementById('stat-licenses').textContent = licenseData.length;
+  
+  let wiqCount = 0;
+  leadershipData.forEach(m => {
+    if(m.wiqList) wiqCount += m.wiqList.length;
+    else if(m.wiq) wiqCount += m.wiq.split(/[,،]/).filter(Boolean).length;
+  });
+  document.getElementById('stat-wiq').textContent = wiqCount;
+
+  const alertsEl = document.getElementById('home-alerts');
+  if(!announceData.length){
+    alertsEl.innerHTML = '<div style="color:var(--text-faint);font-size:12px;">لا توجد تنبيهات جديدة اليوم</div>';
+  } else {
+    alertsEl.innerHTML = announceData.slice(0, 3).map(a => `<div style="margin-bottom:8px;padding:8px;background:var(--bg-panel-2);border-radius:4px;border-right:3px solid var(--gold);">
+      <div style="font-weight:700;font-size:12.5px;color:var(--gold-soft);">${a.title}</div>
+      <div style="font-size:11.5px;color:var(--text-dim);">${a.body}</div>
+    </div>`).join('');
+  }
+}
+
+/* HONORS & DISTINGUISHED SOLDIERS */
+const honorCategories = {
+  officer_month: { title: "🎖️ ضابط الشهر", tag: "ضابط الشهر" },
+  star_soldier: { title: "⭐ عسكري متميز", tag: "عسكري متميز" },
+  best_dispatch: { title: "🎧 أفضل مركز عمليات", tag: "أفضل عمليات" },
+  soldier_week: { title: "🏆 عسكري الأسبوع", tag: "عسكري الأسبوع" }
+};
+
+function renderHonors() {
+  const grid = document.getElementById('honors-cards-grid');
+  if(!grid) return;
+
+  grid.innerHTML = Object.keys(honorCategories).map(catKey => {
+    const cat = honorCategories[catKey];
+    const data = honorsData[catKey] || {};
+    const member = data.code ? leadershipData.find(m => m.code === data.code) : null;
+
+    const photoHtml = member && member.photo
+      ? `<img src="${member.photo}" class="member-photo-top" style="width:100%;height:180px;object-fit:cover;border-radius:8px;margin-bottom:12px;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="member-photo-placeholder-top" style="height:150px;display:none;margin-bottom:12px;">؟</div>`
+      : `<div class="member-photo-placeholder-top" style="height:150px;margin-bottom:12px;border:1px dashed var(--border);color:var(--text-faint);font-size:32px;">؟</div>`;
+
+    return `<div class="card" style="border:1px dashed var(--gold);background:var(--bg-panel-2);display:flex;flex-direction:column;align-items:center;text-align:center;">
+      <div style="width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <span class="tag">${cat.title}</span>
+        <button class="btn-edit" onclick="openUpdateHonorModal('${catKey}')">+ تعيين / تجديد</button>
+      </div>
+      <div style="width:100%;max-width:220px;">${photoHtml}</div>
+      <div style="width:100%;">
+        <h3 style="color:var(--gold-soft);font-size:18px;margin-bottom:4px;">${member ? member.name : 'فارغ (لم يتم التعيين)'}</h3>
+        <div style="font-size:12.5px;color:var(--text-dim);margin-bottom:6px;">الرتبة: <span style="color:var(--gold-soft);font-weight:700;">${member ? member.rank : '-'}</span> | الكود: <span class="mono">${member ? member.code : '-'}</span></div>
+        ${data.note ? `<p style="font-size:12px;color:var(--text-dim);margin-top:6px;font-style:italic;background:var(--bg-deep);padding:8px;border-radius:6px;border:1px solid var(--border-soft);">"${data.note}"</p>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openUpdateHonorModal(defaultCat = 'officer_month') {
+  if(!checkAuth(SECURITY_KEYS.ADMIN, "أدخل رمز أدمن التحكم الكامل لتعديل قائمة العساكر المتميزين:")) return;
+  
+  const sel = document.getElementById('hn-member-select');
+  sel.innerHTML = '<option value="">-- اختر العسكري --</option>';
+  leadershipData.forEach(m => {
+    const opt = document.createElement('option');
+    opt.value = m.code;
+    opt.textContent = `${m.name} (${m.code}) - ${m.rank}`;
+    sel.appendChild(opt);
+  });
+
+  document.getElementById('hn-category').value = defaultCat;
+  document.getElementById('hn-note').value = honorsData[defaultCat]?.note || '';
+  document.getElementById('honor-modal').classList.add('show');
+}
+
+function saveHonorMember() {
+  const catKey = document.getElementById('hn-category').value;
+  const code = document.getElementById('hn-member-select').value;
+  const note = document.getElementById('hn-note').value.trim();
+
+  if(!code) {
+    alert('يرجى اختيار العسكري');
+    return;
+  }
+
+  honorsData[catKey] = { code, note };
+  saveData('honors_data_v1', honorsData);
+  renderHonors();
+  renderLeadership(document.querySelector('[data-sector].on')?.dataset.sector || 'high');
+  closeModal('honor-modal');
+}
+
+/* PUBLIC APPLICATIONS */
+function openPublicForm(type) {
+  const container = document.getElementById('pf-dynamic-fields');
+  document.getElementById('pf-type').value = type;
+
+  if (type === 'job') {
+    document.getElementById('pf-title').textContent = 'طلب انضمام لوزارة الداخلية (توظيف)';
+    container.innerHTML = `
+      <div class="field"><label>الاسم بالكامل</label><input id="pf-fullname" type="text" placeholder="الاسم الثلاثي"></div>
+      <div class="field-row">
+        <div class="field"><label>العمر</label><input id="pf-age" type="number" placeholder="مثال: 22"></div>
+        <div class="field"><label>ساعات التواجد اليومية</label><input id="pf-hours" type="text" placeholder="مثال: 5-8 ساعات"></div>
+      </div>
+      <div class="field"><label>هل لديك خبرات سابقاً؟</label><input id="pf-exp" type="text" placeholder="اذكر الخبرات إن وجدت"></div>
+      <div class="field-row">
+        <div class="field"><label>هل كنت عسكري سابق؟</label>
+          <select id="pf-ex-soldier"><option>لا</option><option>نعم</option></select>
+        </div>
+        <div class="field"><label>هل لديك سوابق جنائية؟</label>
+          <select id="pf-records"><option>لا</option><option>نعم</option></select>
+        </div>
+      </div>
+    `;
+  } else if (type === 'license') {
+    document.getElementById('pf-title').textContent = 'طلب إصدار ترخيص سلاح';
+    container.innerHTML = `
+      <div class="field"><label>الاسم بالكامل</label><input id="pf-fullname" type="text"></div>
+      <div class="field"><label>رقم الهوية الوطنية</label><input id="pf-idnum" type="text" class="mono"></div>
+      <div class="field"><label>كود السلاح المراد ترخيصه</label><input id="pf-weaponcode" type="text" class="mono" placeholder="مثال: WEAPON_PISTOL"></div>
+    `;
+  } else if (type === 'cert') {
+    document.getElementById('pf-title').textContent = 'طلب شهادة حسن سيرة وسلوك';
+    container.innerHTML = `
+      <div class="field"><label>الاسم بالكامل</label><input id="pf-fullname" type="text"></div>
+      <div class="field"><label>رقم الهوية الوطنية</label><input id="pf-idnum" type="text" class="mono"></div>
+      <div class="field"><label>سبب طلب الشهادة</label><textarea id="pf-reason" rows="3" placeholder="أدخل الغرض من التقديم على الشهادة"></textarea></div>
+    `;
+  }
+
+  document.getElementById('public-form-modal').classList.add('show');
+}
+
+function submitPublicApp() {
+  const type = document.getElementById('pf-type').value;
+  const nameEl = document.getElementById('pf-fullname');
+  const name = nameEl ? nameEl.value.trim() : '';
+
+  if(!name) {
+    alert('يرجى تعبئة الاسم بالكامل');
+    return;
+  }
+
+  let detailsStr = '';
+
+  if (type === 'job') {
+    const age = document.getElementById('pf-age').value.trim();
+    const hours = document.getElementById('pf-hours').value.trim();
+    const exp = document.getElementById('pf-exp').value.trim();
+    const exSoldier = document.getElementById('pf-ex-soldier').value;
+    const records = document.getElementById('pf-records').value;
+
+    detailsStr = `العمر: ${age || '-'} | ساعات التواجد: ${hours || '-'} | خبرات: ${exp || 'لا يوجد'} | عسكري سابق: ${exSoldier} | سوابق: ${records}`;
+  } else if (type === 'license') {
+    const idNum = document.getElementById('pf-idnum').value.trim();
+    const wCode = document.getElementById('pf-weaponcode').value.trim();
+
+    detailsStr = `رقم الهوية: ${idNum || '-'} | كود السلاح: ${wCode || '-'}`;
+  } else if (type === 'cert') {
+    const idNum = document.getElementById('pf-idnum').value.trim();
+    const reason = document.getElementById('pf-reason').value.trim();
+
+    detailsStr = `رقم الهوية: ${idNum || '-'} | السبب: ${reason || '-'}`;
+  }
+
+  const appObj = {
+    id: 'APP-' + Math.floor(1000 + Math.random() * 9000),
+    type: type,
+    name: name,
+    details: detailsStr,
+    date: todayStr(),
+    status: 'قيد المراجعة'
+  };
+
+  publicAppsData.unshift(appObj);
+  saveData('public_apps_v1', publicAppsData);
+  renderPublicApps();
+  closeModal('public-form-modal');
+  alert('✅ تم إرسال طلبك بنجاح وسوف يتم مراجعته من قبل القيادة.');
+}
+
+function renderPublicApps() {
+  const body = document.getElementById('public-applications-body');
+  if(!body) return;
+  if(!publicAppsData.length) {
+    body.innerHTML = '<tr class="empty-row"><td colspan="6">لا توجد طلبات مقدمة حالياً</td></tr>';
+    return;
+  }
+
+  const typeNames = { job: '📝 توظيف', license: '🔫 ترخيص سلاح', cert: '📄 حسن سيرة' };
+
+  body.innerHTML = publicAppsData.map((app, idx) => `<tr>
+    <td style="font-weight:700;color:var(--gold-soft);white-space:nowrap;">${typeNames[app.type] || app.type}</td>
+    <td style="font-weight:700;">${app.name}</td>
+    <td class="mono" style="white-space:nowrap;">${app.date}</td>
+    <td style="font-size:12px;line-height:1.6;">${app.details || '-'}</td>
+    <td><span class="badge ${app.status==='مقبول'?'green':app.status==='مرفوض'?'red':'gold'}">${app.status}</span></td>
+    <td style="white-space:nowrap;">
+      <button class="btn-edit" onclick="updateAppStatus(${idx}, 'مقبول')">قبول</button>
+      <button class="btn-danger" onclick="updateAppStatus(${idx}, 'مرفوض')">رفض</button>
+      <button class="btn-danger" onclick="deletePublicApp(${idx})" style="margin-right:4px;">حذف</button>
+    </td>
+  </tr>`).join('');
+}
+
+function updateAppStatus(idx, newStatus) {
+  if(!checkAuth(SECURITY_KEYS.ADMIN, "أدخل الرمز السري للمتابعة:")) return;
+  publicAppsData[idx].status = newStatus;
+  saveData('public_apps_v1', publicAppsData);
+  renderPublicApps();
+}
+
+function deletePublicApp(idx) {
+  if(!checkAuth(SECURITY_KEYS.ADMIN, "أدخل الرمز السري للمتابعة:")) return;
+  if(confirm('هل أنت تأكد من حذف هذا الطلب؟')) {
+    publicAppsData.splice(idx, 1);
+    saveData('public_apps_v1', publicAppsData);
+    renderPublicApps();
+  }
+}
+
+/* LEADERSHIP */
+const sectorLabel={high:'القيادة العليا',los:'قطاع لوس',honor:'قطاع الشرف',discipline:'وحدة الانضباط',court:'المحكمة العسكرية'};
+
+function extractCodeNum(codeStr) {
+  const match = codeStr.match(/\d+/);
+  return match ? parseInt(match[0], 10) : 9999;
+}
+
+function isMemberOnLeave(code) {
+  const today = todayStr();
+  return leaveData.some(l => l.code === code && l.start <= today && l.end >= today);
+}
+
+function getMemberHonorBadge(code) {
+  if(!code) return null;
+  for (let key in honorsData) {
+    if (honorsData[key]?.code === code) {
+      return honorCategories[key]?.title || 'عسكري متميز';
+    }
+  }
+  return null;
+}
+
+function renderLeadership(sector){
+  const container=document.getElementById('leadership-cards');
+  let rows=leadershipData.filter(r=>sector==='all'||r.sector===sector);
+
+  rows.sort((a, b) => {
+    const roleA = roleHierarchy[a.role] || 999;
+    const roleB = roleHierarchy[b.role] || 999;
+    if (roleA !== roleB) return roleA - roleB;
+
+    const rankA = rankHierarchy[a.rank] || 999;
+    const rankB = rankHierarchy[b.rank] || 999;
+    if (rankA !== rankB) return rankA - rankB;
+
+    return extractCodeNum(a.code) - extractCodeNum(b.code);
+  });
+
+  if(!rows.length){container.innerHTML='<div class="empty-note" style="grid-column: 1/-1;">لا يوجد منتسبون مضافون بعد</div>';return;}
+  container.innerHTML=rows.map((r)=>{
+    const photoHtml = r.photo
+      ? `<img src="${r.photo}" referrerpolicy="no-referrer" class="member-photo-top" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="member-photo-placeholder-top" style="display:none">${r.name.charAt(0)}</div>`
+      : `<div class="member-photo-placeholder-top">${r.name.charAt(0)}</div>`;
+    
+    let wiqBadges = '';
+    let currentWiqs = r.wiqList || (r.wiq ? r.wiq.split(/[,،]/).map(w=>w.trim()).filter(Boolean) : []);
+
+    if (currentWiqs.length > 0) {
+      wiqBadges = currentWiqs.map(w => `<span class="badge cert">${wiqEmojis[w]||'📜'} ${w}</span>`).join('');
+    }
+
+    const onLeave = isMemberOnLeave(r.code);
+    const leaveBadge = onLeave ? `<div class="badge leave">🏖️ طـالـب إجـازة</div>` : '';
+    
+    const honorBadgeTitle = getMemberHonorBadge(r.code);
+    const honorBadge = honorBadgeTitle ? `<div class="badge honor">${honorBadgeTitle}</div>` : '';
+
+    return `<div class="member-card-vert">
+      ${photoHtml}
+      ${honorBadge}
+      <div class="m-name">${r.name}</div>
+      <div class="m-role">${r.role} &middot; <span class="mono" style="font-size:11px;color:var(--gold-soft)">${r.code}</span></div>
+      ${r.task ? `<div class="m-task">التكليف: ${r.task}</div>` : ''}
+      ${leaveBadge}
+      <div class="m-rank-badge" style="margin-top:6px;">⭐ ${r.rank || 'مستجد'}</div>
+      <div class="m-rank" style="font-size:10.5px;color:var(--text-dim);margin-bottom:8px;">قطاع: ${sectorLabel[r.sector]||''}</div>
+      
+      ${wiqBadges ? `
+        <div class="cert-section">
+          <div class="cert-section-title">🏆 الشهادات الحاصل عليها:</div>
+          <div class="cert-badges-grid">${wiqBadges}</div>
+        </div>
+      ` : ''}
+
+      <div class="card-actions">
+        <button class="btn-edit" onclick="editLeaderByCode('${r.code}')">تعديل</button>
+        <button class="btn-danger" onclick="deleteLeaderByCode('${r.code}')">حذف</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+document.querySelectorAll('[data-sector]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('[data-sector]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+    renderLeadership(btn.dataset.sector);
+  });
+});
+
+function openAddLeaderModal(){
+  if(!checkAuth(SECURITY_KEYS.ADMIN, "أدخل الرمز السري للمتابعة:")) return;
+  document.getElementById('leader-modal-title').textContent = 'إضافة منتسب';
+  document.getElementById('ld-edit-code').value = '';
+  ['ld-name','ld-code','ld-photo','ld-task','ld-file'].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) el.value = '';
+  });
+  document.querySelectorAll('.ld-wiq-chk').forEach(c => c.checked = false);
+  document.getElementById('leader-modal').classList.add('show');
+}
+
+function editLeaderByCode(code){
+  if(!checkAuth(SECURITY_KEYS.ADMIN, "أدخل الرمز السري للمتابعة:")) return;
+  const item = leadershipData.find(x => x.code === code);
+  if(!item) return;
+  document.getElementById('leader-modal-title').textContent = 'تعديل بيانات المنتسب';
+  document.getElementById('ld-edit-code').value = code;
+  document.getElementById('ld-name').value = item.name || '';
+  document.getElementById('ld-code').value = item.code || '';
+  document.getElementById('ld-photo').value = item.photo || '';
+  document.getElementById('ld-task').value = item.task || '';
+  document.getElementById('ld-rank').value = item.rank || 'مستجد';
+  document.getElementById('ld-role').value = item.role || 'منتسب';
+  document.getElementById('ld-sector').value = item.sector || 'los';
+  
+  const fileInput = document.getElementById('ld-file');
+  if(fileInput) fileInput.value = '';
+
+  const currentWiq = item.wiqList || (item.wiq ? item.wiq.split(/[,،]/).map(x=>x.trim()) : []);
+  document.querySelectorAll('.ld-wiq-chk').forEach(c => {
+    c.checked = currentWiq.includes(c.value);
+  });
+  
+  document.getElementById('leader-modal').classList.add('show');
+}
+
+function saveLeader(){
+  const name=document.getElementById('ld-name').value.trim();
+  const code=document.getElementById('ld-code').value.trim();
+  if(!name||!code)return;
+
+  const selectedWiq = [];
+  document.querySelectorAll('.ld-wiq-chk:checked').forEach(c => selectedWiq.push(c.value));
+
+  const editCode = document.getElementById('ld-edit-code').value;
+  const fileInput = document.getElementById('ld-file');
+  let photoUrl = document.getElementById('ld-photo').value.trim();
+
+  const commitSave = (finalPhoto) => {
+    const memberObj = {
+      name, code,
+      photo: finalPhoto,
+      rank: document.getElementById('ld-rank').value,
+      role: document.getElementById('ld-role').value,
+      task: document.getElementById('ld-task').value.trim(),
+      sector: document.getElementById('ld-sector').value,
+      wiqList: selectedWiq
+    };
+
+    if(editCode !== ''){
+      const idx = leadershipData.findIndex(x => x.code === editCode);
+      if(idx !== -1) leadershipData[idx] = memberObj;
+    } else {
+      leadershipData.unshift(memberObj);
+    }
+
+    saveData('leadership_v6', leadershipData);
+    renderLeadership(document.querySelector('[data-sector].on')?.dataset.sector || 'high');
+    renderAllWiq();
+    renderHome(); 
+    populateLeaveMemberSelect();
+    closeModal('leader-modal');
+  };
+
+  // التحقق هل توجد صورة تم رفعها مباشرة من الجهاز
+  if(fileInput && fileInput.files && fileInput.files[0]) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      commitSave(e.target.result); // حفظ الصورة كـ Base64
+    };
+    reader.readAsDataURL(fileInput.files[0]);
+  } else {
+    commitSave(photoUrl);
+  }
+}
+
+function deleteLeaderByCode(code){
+  if(!checkAuth(SECURITY_KEYS.ADMIN, "أدخل الرمز السري للمتابعة:")) return;
+  if(confirm('هل أنت تأكد من حذف هذا المنتسب؟')){
+    leadershipData = leadershipData.filter(x => x.code !== code);
+    saveData('leadership_v6', leadershipData);
+    renderLeadership(document.querySelector('[data-sector].on')?.dataset.sector || 'high');
+    renderAllWiq();
+    renderHome();
+    populateLeaveMemberSelect();
+  }
+}
+
+/* LICENSES */
+function renderLicenses(){
+  const body=document.getElementById('licenses-body');
+  if(!licenseData.length){body.innerHTML='<tr class="empty-row"><td colspan="7">لا توجد تراخيص صادرة</td></tr>';return;}
+  body.innerHTML=licenseData.map((l, idx)=>`<tr>
+    <td>${l.name}</td>
+    <td class="mono">${l.num}</td>
+    <td>${l.weapon}</td>
+    <td class="mono">${l.date}</td>
+    <td style="color:var(--gold-soft);font-weight:600;">${l.officer || 'غير محدد'}</td>
+    <td><span class="badge green">سارية</span></td>
+    <td><button class="btn-danger" onclick="deleteLicense(${idx})">حذف</button></td>
+  </tr>`).join('');
+}
+
+function addLicense(){
+  const name=document.getElementById('li-name').value.trim();
+  const num=document.getElementById('li-num').value.trim();
+  const weapon=document.getElementById('li-weapon').value.trim();
+  const officer=document.getElementById('li-officer').value.trim();
+  if(!name||!num||!weapon)return;
+  licenseData.unshift({name,num,weapon,officer,date:todayStr()});
+  saveData('licenses', licenseData);
+  renderLicenses();renderHome();closeModal('license-modal');
+  ['li-name','li-num','li-weapon','li-officer'].forEach(id=>document.getElementById(id).value='');
+}
+
+function deleteLicense(idx){
+  if(!checkAuth(SECURITY_KEYS.LICENSE, "أدخل الرمز السري للمتابعة:")) return;
+  if(confirm('هل أنت تأكد من حذف هذا الترخيص؟')){
+    licenseData.splice(idx, 1);
+    saveData('licenses', licenseData);
+    renderLicenses();renderHome();
+  }
+}
+
+/* CERTS */
+function renderCerts(){
+  const body=document.getElementById('conduct-body');
+  if(!certData.length){body.innerHTML='<tr class="empty-row"><td colspan="7">لا توجد شهادات صادرة</td></tr>';return;}
+  body.innerHTML=certData.map((c, idx)=>`<tr>
+    <td>${c.name}</td>
+    <td class="mono">${c.num}</td>
+    <td>${c.org}</td>
+    <td class="mono">${c.date}</td>
+    <td><span class="badge ${c.status==='صادرة'?'green':'gold'}">${c.status}</span></td>
+    <td><button class="btn-view" onclick="viewCert('${c.photo}','${c.name}')">عرض الشهادة 📄</button></td>
+    <td><button class="btn-danger" onclick="deleteCert(${idx})">حذف</button></td>
+  </tr>`).join('');
+}
+
+function viewCert(photoUrl, name){
+  const img = document.getElementById('cv-img');
+  const err = document.getElementById('cv-err');
+  document.getElementById('cv-sub').textContent = 'الشهادة المعتمدة لـ: ' + name;
+  if(photoUrl && photoUrl.trim() !== '') {
+    img.src = photoUrl;
+    img.style.display = 'block';
+    err.style.display = 'none';
+  } else {
+    img.style.display = 'none';
+    err.style.display = 'block';
+  }
+  document.getElementById('cert-view-modal').classList.add('show');
+}
+
+function addCert(){
+  const name=document.getElementById('c-name').value.trim();
+  const num=document.getElementById('c-num').value.trim();
+  const org=document.getElementById('c-org').value.trim();
+  const status=document.getElementById('c-status').value;
+  const photo=document.getElementById('c-photo').value.trim();
+  if(!name||!num||!org)return;
+  certData.unshift({name,num,org,status,photo,date:todayStr()});
+  saveData('certs', certData);
+  renderCerts();closeModal('cert-modal');
+  ['c-name','c-num','c-org','c-photo'].forEach(id=>document.getElementById(id).value='');
+}
+
+function deleteCert(idx){
+  if(!checkAuth(SECURITY_KEYS.CERT, "أدخل الرمز السري للمتابعة:")) return;
+  if(confirm('هل أنت تأكد من حذف هذه الشهادة؟')){
+    certData.splice(idx, 1);
+    saveData('certs', certData);
+    renderCerts();
+  }
+}
+
+/* TUTORIALS / MEDIA */
+function renderTutorials(){
+  const container = document.getElementById('tutorials-list');
+  if(!tutorialData.length){
+    container.innerHTML = '<div class="empty-note" style="grid-column: 1/-1;">لا توجد شروحات أو وسائط مضافة بعد</div>';
+    return;
+  }
+  container.innerHTML = tutorialData.map((t, idx)=>{
+    let mediaHtml = '';
+    if(t.type === 'video') {
+      if(t.url.includes('youtube.com') || t.url.includes('youtu.be')) {
+        let embedUrl = t.url.replace('watch?v=', 'embed/').replace('youtu.be/', 'youtube.com/embed/');
+        mediaHtml = `<iframe src="${embedUrl}" allowfullscreen></iframe>`;
+      } else {
+        mediaHtml = `<video src="${t.url}" controls style="width:100%;height:100%;"></video>`;
+      }
+    } else {
+      mediaHtml = `<img src="${t.url}" referrerpolicy="no-referrer" onerror="this.src='https://via.placeholder.com/400x200?text=خطأ+في+التحميل'">`;
+    }
+
+    return `<div class="tutorial-card">
+      <div class="tutorial-media">${mediaHtml}</div>
+      <div class="tutorial-body">
+        <h3>${t.title}</h3>
+        <p>${t.desc}</p>
+        <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:10px;color:var(--text-faint);" class="mono">${t.date}</span>
+          <button class="btn-danger" onclick="deleteTutorial(${idx})">حذف</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function addTutorial(){
+  const title = document.getElementById('t-title').value.trim();
+  const type = document.getElementById('t-type').value;
+  const url = document.getElementById('t-url').value.trim();
+  const desc = document.getElementById('a-tut-desc').value.trim();
+  if(!title || !url) return;
+  tutorialData.unshift({title, type, url, desc, date: todayStr()});
+  saveData('tutorials', tutorialData);
+  renderTutorials();
+  closeModal('tutorial-modal');
+  ['t-title','t-url','a-tut-desc'].forEach(id=>document.getElementById(id).value='');
+}
+
+function deleteTutorial(idx){
+  if(!checkAuth(SECURITY_KEYS.ADMIN, "أدخل الرمز السري للمتابعة:")) return;
+  if(confirm('هل أنت تأكد من حذف هذا الشرح؟')){
+    tutorialData.splice(idx, 1);
+    saveData('tutorials', tutorialData);
+    renderTutorials();
+  }
+}
+
+function renderProtocols(){
+  const container = document.getElementById('protocols-list');
+  if(!container) return;
+  if(!protocolsData.length){
+    container.innerHTML = '<div class="empty-note" style="grid-column: 1/-1;">لا توجد بنود مضافة بعد</div>';
+    return;
+  }
+  container.innerHTML = protocolsData.map((p, idx)=>{
+    let mediaHtml = '';
+    if(p.type === 'video' && p.url){
+      if(p.url.includes('youtube.com') || p.url.includes('youtu.be')){
+        let embedUrl = p.url.replace('watch?v=', 'embed/').replace('youtu.be/', 'youtube.com/embed/');
+        mediaHtml = `<iframe src="${embedUrl}" allowfullscreen></iframe>`;
+      } else {
+        mediaHtml = `<video src="${p.url}" controls style="width:100%;height:100%;"></video>`;
+      }
+    } else if(p.type === 'image' && p.url){
+      mediaHtml = `<img src="${p.url}" referrerpolicy="no-referrer" onerror="this.src='https://via.placeholder.com/400x200?text=خطأ+في+التحميل'">`;
+    }
+
+    return `<div class="tutorial-card">
+      ${mediaHtml ? `<div class="tutorial-media">${mediaHtml}</div>` : ''}
+      <div class="tutorial-body">
+        <h3 class="mono" style="color:var(--gold-soft);">بند ${idx+1} — ${p.title}</h3>
+        <p style="white-space:pre-wrap;">${p.desc}</p>
+        <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:10px;color:var(--text-faint);" class="mono">${p.date || ''}</span>
+          <div>
+            <button class="btn-edit" onclick="editProtocol(${idx})">تعديل</button>
+            <button class="btn-danger" onclick="deleteProtocol(${idx})">حذف</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openAddProtocolModal(){
+  if(!checkAuth(SECURITY_KEYS.ADMIN, "أدخل الرمز السري للمتابعة:")) return;
+  document.getElementById('pr-modal-title').textContent = 'إضافة بند بروتوكول';
+  document.getElementById('pr-edit-index').value = '';
+  document.getElementById('pr-title').value = '';
+  document.getElementById('pr-desc').value = '';
+  document.getElementById('pr-type').value = 'none';
+  document.getElementById('pr-url').value = '';
+  document.getElementById('protocol-modal').classList.add('show');
+}
+
+function editProtocol(idx){
+  if(!checkAuth(SECURITY_KEYS.ADMIN, "أدخل الرمز السري للمتابعة:")) return;
+  const p = protocolsData[idx];
+  if(!p) return;
+  document.getElementById('pr-modal-title').textContent = 'تعديل بند بروتوكول';
+  document.getElementById('pr-edit-index').value = idx;
+  document.getElementById('pr-title').value = p.title || '';
+  document.getElementById('pr-desc').value = p.desc || '';
+  document.getElementById('pr-type').value = p.type || 'none';
+  document.getElementById('pr-url').value = p.url || '';
+  document.getElementById('protocol-modal').classList.add('show');
+}
+
+function saveProtocol(){
+  const title = document.getElementById('pr-title').value.trim();
+  const desc = document.getElementById('pr-desc').value.trim();
+  const type = document.getElementById('pr-type').value;
+  const url = document.getElementById('pr-url').value.trim();
+  if(!title || !desc){
+    alert('يرجى تعبئة عنوان البند ونصه على الأقل');
+    return;
+  }
+  const editIdx = document.getElementById('pr-edit-index').value;
+  const obj = {title, desc, type: (type !== 'none' && url) ? type : 'none', url: (type !== 'none') ? url : '', date: todayStr()};
+
+  if(editIdx !== ''){
+    obj.date = protocolsData[parseInt(editIdx,10)].date || todayStr();
+    protocolsData[parseInt(editIdx,10)] = obj;
+  } else {
+    protocolsData.push(obj);
+  }
+  saveData('protocols', protocolsData);
+  renderProtocols();
+  closeModal('protocol-modal');
+}
+
+function deleteProtocol(idx){
+  if(!checkAuth(SECURITY_KEYS.ADMIN, "أدخل الرمز السري للمتابعة:")) return;
+  if(confirm('هل أنت تأكد من حذف هذا البند؟')){
+    protocolsData.splice(idx, 1);
+    saveData('protocols', protocolsData);
+    renderProtocols();
+  }
+}
+
+/* WIQAYAT */
+function renderWiqList(type, label){
+  const el=document.getElementById('wiq-'+type+'-list');
+  const members = leadershipData.filter(m => {
+    if (m.wiqList && Array.isArray(m.wiqList)) return m.wiqList.includes(label);
+    if (m.wiq) return m.wiq.includes(label);
+    return false;
+  });
+
+  if(!members.length){
+    el.innerHTML='<div style="padding:10px 16px;font-size:12px;color:var(--text-faint);">لا يوجد منتسبون مسجلون</div>';
+    return;
+  }
+  el.innerHTML=members.map(m=>`<div style="padding:9px 16px;border-bottom:1px solid var(--border-soft);font-size:12.5px;display:flex;justify-content:space-between;align-items:center;">
+    <span>${m.name} <span class="mono" style="font-size:11px;color:var(--text-dim)">(${m.code})</span></span>
+    <span class="badge green" style="font-size:10px;">مؤهل</span>
+  </div>`).join('');
+}
+
+function renderAllWiq(){
+  renderWiqList('heli', 'شهادة هيلي');
+  renderWiqList('invest', 'شهادة تحقيق');
+  renderWiqList('moto', 'شهادة موتر سايكل');
+  renderWiqList('speed', 'شهادة سبيد يونت');
+}
+
+/* ANNOUNCEMENTS */
+function renderAnnounce(){
+  const list=document.getElementById('announce-list');
+  if(!announceData.length){list.innerHTML='<div class="empty-note">لا توجد إعلانات منشورة بعد</div>';return;}
+  list.innerHTML=announceData.map((a, idx)=>`<div class="announce-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span class="tag">${a.tag}</span>
+      <button class="btn-danger" onclick="deleteAnnounce(${idx})">حذف</button>
+    </div>
+    <h3>${a.title}</h3>
+    <p>${a.body}</p>
+    <div class="meta">${a.meta}</div>
+  </div>`).join('');
+}
+
+function addAnnounce(){
+  const tag=document.getElementById('a-tag').value;
+  const title=document.getElementById('a-title').value.trim();
+  const body=document.getElementById('a-body').value.trim();
+  if(!title||!body)return;
+  const author=document.getElementById('u-name').textContent||'—';
+  announceData.unshift({tag,title,body,meta:author+' &middot; '+todayStr()});
+  saveData('announce', announceData);
+  renderAnnounce();renderHome();closeModal('announce-modal');
+  ['a-title','a-body'].forEach(id=>document.getElementById(id).value='');
+}
+
+function deleteAnnounce(idx){
+  if(!checkAuth(SECURITY_KEYS.ADMIN, "أدخل الرمز السري للمتابعة:")) return;
+  if(confirm('هل أنت تأكد من حذف هذا الإعلان؟')){
+    announceData.splice(idx, 1);
+    saveData('announce', announceData);
+    renderAnnounce();renderHome();
+  }
+}
+
+/* LEAVES */
+function populateLeaveMemberSelect() {
+  const sel = document.getElementById('lv-member-select');
+  if (!sel) return;
+  sel.innerHTML = '<option value="">-- اختر العسكري من القائمة --</option>';
+  leadershipData.forEach(m => {
+    const opt = document.createElement('option');
+    opt.value = m.code;
+    opt.textContent = `${m.name} (${m.code}) - ${m.rank}`;
+    sel.appendChild(opt);
+  });
+}
+
+function renderLeaves(){
+  const list=document.getElementById('leave-list');
+  if(!leaveData.length){list.innerHTML='<div class="empty-note">لا توجد إجازات حالياً</div>';return;}
+  list.innerHTML=leaveData.map((l, idx)=>{
+    const days=Math.round((new Date(l.end)-new Date(l.start))/86400000)+1;
+    return `<div class="leave-item">
+      <div>
+        <span class="who">${l.name} (${l.code || 'بدون كود'})</span><br>
+        <span class="when">${l.start} → ${l.end} (${days} يوم)</span>
+      </div>
+      <button class="btn-danger" onclick="deleteLeave(${idx})">حذف</button>
+    </div>`;
+  }).join('');
+}
+
+function addLeave(){
+  if(!checkAuth(SECURITY_KEYS.ADMIN, "أدخل الرمز السري للمتابعة:")) return;
+  const select = document.getElementById('lv-member-select');
+  const code = select.value;
+  const start=document.getElementById('lv-start').value;
+  const end=document.getElementById('lv-end').value;
+  
+  if(!code || !start || !end) {
+    alert('يرجى اختيار العسكري وتحديد تواريخ الإجازة كاملاً');
+    return;
+  }
+  
+  const member = leadershipData.find(m => m.code === code);
+  const name = member ? member.name : 'عسكري';
+
+  leaveData.push({code, name, start, end});
+  saveData('leaves', leaveData);
+  renderLeaves();
+  renderLeadership(document.querySelector('[data-sector].on')?.dataset.sector || 'high');
+  
+  select.value = '';
+  document.getElementById('lv-start').value = '';
+  document.getElementById('lv-end').value = '';
+}
+
+function deleteLeave(idx){
+  if(!checkAuth(SECURITY_KEYS.ADMIN, "أدخل الرمز السري للمتابعة:")) return;
+  if(confirm('هل أنت تأكد من حذف هذه الإجازة؟')){
+    leaveData.splice(idx, 1);
+    saveData('leaves', leaveData);
+    renderLeaves();
+    renderLeadership(document.querySelector('[data-sector].on')?.dataset.sector || 'high');
+  }
+}
+
+/* VIOLATION REFERENCE MANAGEMENT */
+function renderVioRef(type){
+  const container = document.getElementById('vref-content');
+  const items = vioRefData[type] || [];
+
+  if(!items.length){
+    container.innerHTML = '<div class="card"><div class="empty-note">لا توجد مخالفات مسجلة في هذا القسم</div></div>';
+    return;
+  }
+
+  container.innerHTML = `<div class="card" style="padding:0;overflow-x:auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>رقم البند / المعرف</th>
+          <th>نوع المخالفة / الحالة</th>
+          <th>الغرامة المالية</th>
+          <th>مدة السجن / النقاط</th>
+          <th>الإجراء / العقوبة / ملاحظات</th>
+          <th>الإجراءات</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${items.map((item, idx) => `
+          <tr>
+            <td class="mono" style="color:var(--gold-soft);font-weight:700;">${item.id}</td>
+            <td>${item.desc}</td>
+            <td class="mono">${item.fine || '-'}</td>
+            <td class="mono">${item.prison || '-'}</td>
+            <td style="font-size:12px;color:var(--gold-soft);">${item.extra || '-'}</td>
+            <td style="white-space:nowrap;">
+              <button class="btn-edit" onclick="editViolation('${type}', ${idx})">تعديل</button>
+              <button class="btn-danger" onclick="deleteViolation('${type}', ${idx})">حذف</button>
+            </td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+document.querySelectorAll('[data-vref]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('[data-vref]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+    renderVioRef(btn.dataset.vref);
+  });
+});
+
+function openAddVioModal(){
+  if(!checkAuth(SECURITY_KEYS.ADMIN, "أدخل الرمز السري للمتابعة:")) return;
+  document.getElementById('vio-modal-title').textContent = 'إضافة مخالفة جديدة';
+  document.getElementById('vio-edit-category').value = '';
+  document.getElementById('vio-edit-index').value = '';
+  document.getElementById('vio-cat-select').value = document.querySelector('[data-vref].on')?.dataset.vref || 'officer';
+  ['vio-id','vio-fine','vio-prison','vio-extra','vio-desc'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('vio-modal').classList.add('show');
+}
+
+function editViolation(cat, idx){
+  if(!checkAuth(SECURITY_KEYS.ADMIN, "أدخل الرمز السري للمتابعة:")) return;
+  const item = vioRefData[cat][idx];
+  if(!item) return;
+  document.getElementById('vio-modal-title').textContent = 'تعديل بيانات المخالفة';
+  document.getElementById('vio-edit-category').value = cat;
+  document.getElementById('vio-edit-index').value = idx;
+  document.getElementById('vio-cat-select').value = cat;
+  document.getElementById('vio-id').value = item.id || '';
+  document.getElementById('vio-fine').value = item.fine || '';
+  document.getElementById('vio-prison').value = item.prison || '';
+  document.getElementById('vio-extra').value = item.extra || '';
+  document.getElementById('vio-desc').value = item.desc || '';
+  document.getElementById('vio-modal').classList.add('show');
+}
+
+function saveViolation(){
+  const cat = document.getElementById('vio-cat-select').value;
+  const id = document.getElementById('vio-id').value.trim();
+  const fine = document.getElementById('vio-fine').value.trim();
+  const prison = document.getElementById('vio-prison').value.trim();
+  const extra = document.getElementById('vio-extra').value.trim();
+  const desc = document.getElementById('vio-desc').value.trim();
+
+  if(!id || !desc) {
+    alert('يرجى تعبئة رمز المخالفة ووصفها على الأقل');
+    return;
+  }
+
+  const editCat = document.getElementById('vio-edit-category').value;
+  const editIdx = document.getElementById('vio-edit-index').value;
+
+  const newVioObj = { id, fine: fine || '-', prison: prison || '-', extra: extra || '-', desc };
+
+  if(editCat !== '' && editIdx !== ''){
+    if(editCat === cat){
+      vioRefData[cat][parseInt(editIdx, 10)] = newVioObj;
+    } else {
+      vioRefData[editCat].splice(parseInt(editIdx, 10), 1);
+      if(!vioRefData[cat]) vioRefData[cat] = [];
+      vioRefData[cat].push(newVioObj);
+    }
+  } else {
+    if(!vioRefData[cat]) vioRefData[cat] = [];
+    vioRefData[cat].push(newVioObj);
+  }
+
+  saveData('vio_ref_data_v3', vioRefData);
+  renderVioRef(document.querySelector('[data-vref].on')?.dataset.vref || cat);
+  closeModal('vio-modal');
+}
+
+function deleteViolation(cat, idx){
+  if(!checkAuth(SECURITY_KEYS.ADMIN, "أدخل الرمز السري للمتابعة:")) return;
+  if(confirm('هل أنت تأكد من حذف هذه المخالفة؟')){
+    vioRefData[cat].splice(idx, 1);
+    saveData('vio_ref_data_v3', vioRefData);
+    renderVioRef(document.querySelector('[data-vref].on')?.dataset.vref || cat);
+  }
+}
+</script>
+</body>
+</html>
